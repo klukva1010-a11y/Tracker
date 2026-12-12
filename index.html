@@ -217,7 +217,7 @@
   .row { display: flex; gap: 7px; align-items: center; }
   .row > * { flex: 1; }
 
-  /* Trackers: Protein & Water */
+  /* Tracker: Protein */
   .macro-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
   .macro-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
   .macro-bar { height: 8px; background: #222733; border-radius: 5px; overflow: hidden; margin-bottom: 6px; }
@@ -495,6 +495,221 @@
   }
   .log-time { font-size: 10px; color: var(--muted); }
   .muted { color: var(--muted); font-size: 11.5px; }
+
+  /* Upgraded Map & Workout Sets (v4) */
+  .map-stats-4 { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .map-stats-4 .val { font-size: 13.5px; }
+  .map-legend {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    flex-wrap: wrap; font-size: 10.5px; color: var(--muted); margin: 7px 0 2px;
+  }
+  .map-legend i {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px;
+    vertical-align: middle;
+  }
+  .phase-block { margin: 11px 0; }
+  .phase-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--gold); margin-bottom: 6px; padding-bottom: 3px;
+    border-bottom: 1px solid rgba(212,175,55,0.22);
+  }
+  .phase-head span.ph-cnt { color: var(--muted); font-weight: 700; }
+  .cells-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 8px;
+  }
+  @media (min-width: 440px) {
+    .cells-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+  .siege-cell {
+    aspect-ratio: auto; min-height: 54px; padding: 5px 2px 6px;
+    border-radius: 8px; position: relative; overflow: hidden;
+    background: var(--bg2); border: 1.5px solid var(--border);
+    color: var(--text); font-size: 11px; font-weight: 700;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    line-height: 1.1; cursor: pointer; transition: all 0.14s;
+  }
+  .siege-cell:active { transform: scale(0.95); }
+  .siege-cell .sc-bar {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  }
+  .siege-cell .sc-ico { font-size: 13px; }
+  .siege-cell .sc-val { font-size: 11.5px; font-weight: 800; }
+  .siege-cell .sc-lbl { font-size: 8.5px; color: var(--muted); font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .siege-cell.next-up { border-color: var(--gold); box-shadow: 0 0 8px rgba(212,175,55,0.25); }
+  .siege-cell.filled {
+    background: linear-gradient(135deg, var(--gold-dim), var(--gold));
+    border-color: #f3d673; color: #0d0f12;
+  }
+  .siege-cell.filled .sc-lbl { color: rgba(13,15,18,0.75); }
+  .siege-cell.filled .sc-bar { opacity: 0.35; }
+  .next-card {
+    background: var(--bg2); border: 1px solid rgba(212,175,55,0.4);
+    border-radius: 10px; padding: 9px 10px; margin: 8px 0 10px;
+  }
+  .step-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 10px; border-radius: 9px;
+    background: var(--bg2); border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    margin-bottom: 6px; cursor: pointer; transition: all 0.14s;
+  }
+  .step-row:active { transform: scale(0.985); }
+  .step-row.done { opacity: 0.56; border-color: rgba(56,161,105,0.45); border-left-color: var(--emerald); }
+  .step-check {
+    width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+    border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 900; color: #fff;
+  }
+  .step-row.done .step-check { background: var(--emerald); border-color: var(--emerald); }
+  .step-info { flex: 1; min-width: 0; }
+  .step-title { font-size: 13px; font-weight: 700; }
+  .step-row.done .step-title { text-decoration: line-through; color: var(--muted); }
+  .step-sub { font-size: 10.5px; color: var(--muted); margin-top: 1px; }
+  .step-val {
+    font-size: 12px; font-weight: 800; color: var(--gold);
+    background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.3);
+    padding: 3px 7px; border-radius: 7px; white-space: nowrap;
+  }
+  .step-row.done .step-val { color: #86efac; background: rgba(56,161,105,0.14); border-color: rgba(56,161,105,0.35); }
+  .ex-chips {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;
+  }
+  .ex-chip {
+    font-size: 10.5px; font-weight: 600; color: var(--text);
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 7px; padding: 3px 7px; cursor: pointer;
+  }
+  .ex-chip.active { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.12); }
+  .view-toggle { display: flex; gap: 4px; }
+  .road-link-btn {
+    width: 100%; text-align: left; justify-content: space-between;
+    margin-bottom: 6px; padding: 8px 10px;
+  }
+
+  /* Upgrades v5 */
+  .buff-owl {
+    color: #d6bcfa; background: rgba(163, 123, 240, 0.16);
+    border: 1px solid rgba(163, 123, 240, 0.45);
+  }
+  .buff-blizzard {
+    color: #90cdf4; background: rgba(77, 163, 255, 0.16);
+    border: 1px solid rgba(77, 163, 255, 0.45);
+  }
+  .buff-easy {
+    color: #fbd38d; background: rgba(246, 173, 85, 0.15);
+    border: 1px solid rgba(246, 173, 85, 0.4);
+  }
+  .goal-card {
+    border-color: rgba(212, 175, 55, 0.48);
+    background: linear-gradient(135deg, rgba(212,175,55,0.09), rgba(24,28,36,0.98) 65%);
+  }
+  .goal-subbar {
+    height: 6px; background: #222733; border-radius: 4px; overflow: hidden; margin: 5px 0 8px;
+  }
+  .goal-subfill {
+    height: 100%; background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    border-radius: 4px; transition: width 0.25s ease;
+  }
+  .partial-bar {
+    height: 4px; background: #252b38; border-radius: 3px; overflow: hidden; margin-top: 4px;
+  }
+  .partial-fill {
+    height: 100%; background: var(--steel); border-radius: 3px; transition: width 0.2s ease;
+  }
+  .strike-dim {
+    text-decoration: line-through; color: var(--muted); font-weight: 500; font-size: 0.85em; margin-right: 3px;
+  }
+  .step-actions {
+    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .mini-ico-btn {
+    width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .mini-ico-btn:active { transform: scale(0.92); border-color: var(--gold); }
+  .mini-ico-btn.play { border-color: rgba(56,161,105,0.55); color: #68d391; background: rgba(56,161,105,0.12); }
+
+  /* Active target pulse ring on SVG map */
+  @keyframes targetPulse {
+    0%, 100% { opacity: 0.95; stroke-width: 3; }
+    50% { opacity: 0.35; stroke-width: 6.5; }
+  }
+  .active-target-ring { animation: targetPulse 1.6s ease-in-out infinite; pointer-events: none; }
+
+  /* Static Hold Timer modal */
+  .static-timer-wrap {
+    display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 0 4px;
+  }
+  .static-ring { position: relative; width: 170px; height: 170px; margin: 10px 0 12px; }
+  .static-ring-center {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .static-phase-lbl {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 2px;
+  }
+  .static-big-num {
+    font-size: 38px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1;
+  }
+
+  /* Reroll alternatives */
+  .reroll-opt {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 11px; border-radius: 9px; margin-bottom: 6px;
+    background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+    cursor: pointer;
+  }
+  .reroll-opt:active { transform: scale(0.985); border-color: var(--gold); }
+
+  /* Boss readiness box */
+  .boss-ready-box {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 11px; margin: 10px 0 12px;
+  }
+  .boss-ready-head {
+    display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px;
+  }
+
+  /* Gym session box */
+  .gym-session-box {
+    background: linear-gradient(135deg, rgba(56,161,105,0.12), var(--bg2));
+    border: 1px solid rgba(56,161,105,0.45);
+    border-radius: 10px; padding: 9px 11px; margin-bottom: 9px;
+  }
+  .gym-sess-sets {
+    display: flex; flex-wrap: wrap; gap: 4px; margin: 7px 0;
+  }
+  .gym-set-pill {
+    font-size: 10.5px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 6px; padding: 2px 6px; display: inline-flex; align-items: center; gap: 4px;
+  }
+  .gym-set-pill button {
+    background: none; border: none; color: var(--muted); cursor: pointer; padding: 0; font-size: 12px; line-height: 1;
+  }
+
+  /* Form -> Map link strip */
+  .form-map-box {
+    margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .form-map-hint {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 11px; color: var(--muted); margin-top: 2px;
+  }
+
+  /* Storage warning */
+  .warn-banner {
+    border-radius: 8px; padding: 7px 9px; font-size: 11.5px; margin-bottom: 8px;
+  }
+  .warn-med {
+    background: rgba(246, 173, 85, 0.14); border: 1px solid rgba(246, 173, 85, 0.45); color: #fbd38d;
+  }
+  .warn-high {
+    background: rgba(224, 82, 82, 0.15); border: 1px solid rgba(224, 82, 82, 0.5); color: #feb2b2;
+  }
 </style>
 </head>
 <body>
@@ -549,10 +764,10 @@
       <span class="shift-tag" id="shiftBadge"></span>
     </div>
 
-    <!-- Protein & Water Widget -->
+    <!-- Protein Widget -->
     <div class="card">
       <div class="card-title">
-        <span>Алхимия дня (Белок и вода)</span>
+        <span>Алхимия дня (Белок)</span>
         <span class="muted" id="macroStatusTxt"></span>
       </div>
       <div class="macro-grid">
@@ -570,21 +785,11 @@
             <button class="btn btn-secondary btn-xs" onclick="promptProtein()">±Своё</button>
           </div>
         </div>
-        <div>
-          <div class="macro-head">
-            <span>💧 <b>Вода</b></span>
-            <span><b id="waterCur" style="color:var(--steel)">0</b> / <span id="waterGoal">3000</span> мл</span>
-          </div>
-          <div class="macro-bar"><div class="macro-fill" id="waterFill" style="width:0%;background:linear-gradient(90deg,#2b6cb0,#63b3ed);"></div></div>
-          <div class="macro-btns">
-            <button class="btn btn-secondary btn-xs" onclick="addWater(-250)">-250</button>
-            <button class="btn btn-secondary btn-xs" onclick="addWater(250)">+250 мл</button>
-            <button class="btn btn-secondary btn-xs" onclick="addWater(500)">+500 мл</button>
-            <button class="btn btn-secondary btn-xs" onclick="addWater(750)">+750 мл</button>
-          </div>
-        </div>
       </div>
     </div>
+
+    <!-- Active Map Goal Card -->
+    <div class="card goal-card" id="activeGoalCard"></div>
 
     <!-- Random Contract of the Day -->
     <div class="card card-gold" id="contractCard"></div>
@@ -631,8 +836,9 @@
 
   <!-- TAB: MAP -->
   <section id="tab-map" class="tab-view">
-    <div class="map-stats">
-      <div class="stat-box"><div class="val" id="mapCellsVal">0/207</div><div class="lbl">Клеток</div></div>
+    <div class="map-stats map-stats-4">
+      <div class="stat-box"><div class="val" id="mapCellsVal">0/0</div><div class="lbl">Клеток</div></div>
+      <div class="stat-box"><div class="val" id="mapRoadsVal">0/28</div><div class="lbl">Троп</div></div>
       <div class="stat-box"><div class="val" id="mapCitiesVal">0/12</div><div class="lbl">Городов</div></div>
       <div class="stat-box"><div class="val" id="mapBossesVal">0/8</div><div class="lbl">Боссов</div></div>
     </div>
@@ -645,7 +851,10 @@
         <button class="btn btn-xs btn-secondary" id="zBtn16" onclick="setMapZoom(1.6)">1.6×</button>
         <button class="btn btn-xs btn-secondary" id="zBtn23" onclick="setMapZoom(2.3)">2.3×</button>
       </div>
-      <button class="btn btn-xs btn-secondary" id="mapStyleBtn" onclick="toggleMapStyle()">🗺️ Схема</button>
+      <div style="display:flex;gap:4px;">
+        <button class="btn btn-xs btn-secondary" onclick="focusActiveOnMap(true)" title="Фокус на активной цели">🎯 Цель</button>
+        <button class="btn btn-xs btn-secondary" id="mapStyleBtn" onclick="toggleMapStyle()">🗺️ Схема</button>
+      </div>
     </div>
 
     <div class="map-viewport" id="mapViewport">
@@ -662,6 +871,13 @@
           <span class="slider"></span>
         </label>
       </div>
+      <div class="switch-row">
+        <span>🌙 Лёгкий день (×0.75 к клеткам под усталость/смену)</span>
+        <label class="switch">
+          <input type="checkbox" id="easyModeToggle" onchange="toggleEasyMode(this.checked)">
+          <span class="slider"></span>
+        </label>
+      </div>
       <div class="switch-row" style="margin-bottom:0;">
         <span>🔥 Хардкор: набеги (после 3 дней простоя)</span>
         <label class="switch">
@@ -670,8 +886,14 @@
         </label>
       </div>
     </div>
+    <div class="map-legend">
+      <span><i style="background:#d94848"></i>Отжимания</span>
+      <span><i style="background:#4da3ff"></i>Ноги</span>
+      <span><i style="background:#38a169"></i>Планка</span>
+      <span><i style="background:#a37bf0"></i>Пресс</span>
+    </div>
     <p class="muted" style="text-align:center;margin-top:4px;">
-      Увеличь масштаб (1.6× / 2.3×) для удобного тапа. Нажми на счётчик города для осады или на ромб босса.
+      Увеличь масштаб (1.6× / 2.3×) для удобного тапа. Нажимай на точки тропы между узлами, щиты городов (осады) и ромбы боссов.
     </p>
   </section>
 
@@ -766,22 +988,34 @@
       </div>
     </div>
 
-    <!-- Pushups -->
+    <!-- Exercises & Pushup Variations -->
     <div class="card">
       <div class="card-title">
-        <span>Отжимания</span>
-        <span class="muted">Рекорд: <b id="bestPushupsTxt" style="color:var(--gold)">0</b> за раз</span>
+        <span>Отжимания и база</span>
+        <button class="btn btn-xs btn-secondary" onclick="openRecordsModal()">🏆 Рекорды</button>
       </div>
-      <div class="map-stats" style="grid-template-columns:1fr 1fr;margin-bottom:8px;">
-        <div class="stat-box"><div class="val" id="totalPushupsTxt">0</div><div class="lbl">Всего выполнено</div></div>
-        <div class="stat-box"><div class="val" id="bestPushupsVal">0</div><div class="lbl">Макс. подход</div></div>
+      <div class="map-stats map-stats-4" style="margin-bottom:9px;">
+        <div class="stat-box"><div class="val" id="totalPushupsTxt">0</div><div class="lbl">Отжиманий</div></div>
+        <div class="stat-box"><div class="val" id="totalSquatsTxt" style="color:var(--steel)">0</div><div class="lbl">Ноги</div></div>
+        <div class="stat-box"><div class="val" id="totalPlankTxt" style="color:var(--emerald)">0м</div><div class="lbl">Планка</div></div>
+        <div class="stat-box"><div class="val" id="totalAbsTxt" style="color:var(--amethyst)">0</div><div class="lbl">Пресс</div></div>
       </div>
-      <div class="quick-btns">
-        <button class="btn btn-secondary btn-sm" onclick="logPushups(10)">+10</button>
-        <button class="btn btn-secondary btn-sm" onclick="logPushups(15)">+15</button>
-        <button class="btn btn-secondary btn-sm" onclick="logPushups(20)">+20</button>
-        <button class="btn btn-secondary btn-sm" onclick="logPushups(30)">+30</button>
-        <button class="btn btn-sm" onclick="openSetRecord()">Рекорд</button>
+      <select id="exSelect" onchange="onSelectEx(this.value)"></select>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px;font-size:11px;" class="muted">
+        <span id="exTipTxt"></span>
+        <span style="white-space:nowrap;margin-left:6px;">Рекорд: <b id="exPrTxt" style="color:var(--gold)">0</b> · <b id="exMultTxt">×1.0</b></span>
+      </div>
+      <div class="quick-btns" id="exQuickBtns"></div>
+      <div class="ex-chips" id="pushupBreakdown"></div>
+      <div class="form-map-box">
+        <div class="switch-row" style="margin-bottom:2px;">
+          <span>🗺️ Пускать в прогресс активной цели</span>
+          <label class="switch">
+            <input type="checkbox" id="formToMapToggle" onchange="toggleFormToMap(this.checked)">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="form-map-hint" id="formToMapHint"></div>
       </div>
     </div>
 
@@ -805,7 +1039,9 @@
         <span>Рабочие веса (Зал)</span>
         <button class="btn btn-sm btn-secondary" onclick="openAddLift()">+ Упражнение</button>
       </div>
+      <div id="gymSessionBar"></div>
       <div id="liftsList"></div>
+      <div id="gymHistoryBox" style="margin-top:8px;"></div>
     </div>
   </section>
 
@@ -893,42 +1129,363 @@ const RANKS = [
   { min: 20, name: 'Легенда' }
 ];
 
+// ==================== EXERCISES CATALOG ====================
+const CAT_COLORS = {
+  pushup: '#d94848',
+  squat: '#4da3ff',
+  plank: '#38a169',
+  abs: '#a37bf0'
+};
+
+const CAT_NAMES = {
+  pushup: 'Отжимания (вариации)',
+  squat: 'Ноги',
+  plank: 'Планка / кор',
+  abs: 'Пресс'
+};
+
+const EXERCISES = {
+  // Вариации отжиманий
+  push_classic:   { name: 'Классические отжимания', short: 'класс.', icon: '💪', unit: 'раз', cat: 'pushup', mult: 1.0,  tip: 'Грудью к полу, корпус прямой' },
+  push_wide:      { name: 'Широкие отжимания',      short: 'широк.', icon: '🦅', unit: 'раз', cat: 'pushup', mult: 1.1,  tip: 'Ладони шире плеч, акцент на грудные' },
+  push_narrow:    { name: 'Узкие отжимания',        short: 'узкие',  icon: '🧱', unit: 'раз', cat: 'pushup', mult: 1.2,  tip: 'Локти строго вдоль корпуса' },
+  push_diamond:   { name: 'Алмазные отжимания',     short: 'алмаз.', icon: '💎', unit: 'раз', cat: 'pushup', mult: 1.5,  tip: 'Большие и указательные пальцы ромбом' },
+  push_decline:   { name: 'Ноги на возвышении',     short: 'накл.',  icon: '⛰️', unit: 'раз', cat: 'pushup', mult: 1.4,  tip: 'Стопы на опоре, верх груди и плечи' },
+  push_pike:      { name: 'Отжимания «щучкой»',     short: 'щучка',  icon: '🔺', unit: 'раз', cat: 'pushup', mult: 1.55, tip: 'Таз вверх домиком, акцент на плечи' },
+  push_archer:    { name: 'Отжимания лучника',      short: 'лучн.',  icon: '🏹', unit: 'раз', cat: 'pushup', mult: 1.8,  tip: 'Суммарно на обе руки (поровну)' },
+  push_explosive: { name: 'Взрывные / с хлопком',   short: 'взрыв',  icon: '💥', unit: 'раз', cat: 'pushup', mult: 1.85, tip: 'Мощный толчок с отрывом ладоней' },
+  push_incline:   { name: 'От возвышения',          short: 'лёгк.',  icon: '📐', unit: 'раз', cat: 'pushup', mult: 0.65, tip: 'Руки на опоре — разминка или добивка' },
+  // Ноги
+  squat:          { name: 'Приседания',             short: 'присед', icon: '🦵', unit: 'раз', cat: 'squat',  mult: 0.6,  tip: 'Ниже параллели, спина ровная' },
+  lunge:          { name: 'Выпады',                 short: 'выпады', icon: '🏃', unit: 'раз', cat: 'squat',  mult: 0.75, tip: 'Суммарно на обе ноги (поровну)' },
+  wall_sit:       { name: 'Стульчик у стены',       short: 'стул',   icon: '🪑', unit: 'сек', cat: 'squat',  mult: 0.35, tip: 'Колени 90°, спина прижата к стене' },
+  // Планка / кор
+  plank:          { name: 'Планка',                 short: 'планка', icon: '🪵', unit: 'сек', cat: 'plank',  mult: 0.4,  tip: 'Корпус в линию, пресс напряжён' },
+  side_plank:     { name: 'Боковая планка',         short: 'б.плнк', icon: '⚖️', unit: 'сек', cat: 'plank',  mult: 0.45, tip: 'Суммарно на обе стороны (поровну)' },
+  // Пресс
+  crunch:         { name: 'Скручивания на пресс',   short: 'пресс',  icon: '🔥', unit: 'раз', cat: 'abs',    mult: 0.6,  tip: 'Плавный подъём лопаток, выдох вверх' },
+  leg_raise:      { name: 'Подъёмы ног лёжа',       short: 'ноги',   icon: '⬆️', unit: 'раз', cat: 'abs',    mult: 0.85, tip: 'Поясница прижата к полу' },
+  bicycle:        { name: 'Велосипед на пресс',     short: 'велик',  icon: '⚡', unit: 'раз', cat: 'abs',    mult: 0.7,  tip: 'Локоть к противоположному колену' },
+  mountain:       { name: 'Скалолаз',               short: 'скалол', icon: '🧗', unit: 'раз', cat: 'abs',    mult: 0.65, tip: 'Колени к груди из упора лёжа' }
+};
+
+function getEx(exId) { return EXERCISES[exId] || EXERCISES.push_classic; }
+function fmtAmt(exId, val, compact = false) {
+  const u = getEx(exId).unit;
+  if (compact) return u === 'сек' ? `${val}с` : `${val}`;
+  return `${val} ${u}`;
+}
+function fmtPlankTotal(sec) {
+  sec = Math.max(0, Math.round(sec || 0));
+  if (sec < 60) return `${sec}с`;
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return s ? `${m}м ${s}с` : `${m}м`;
+}
+function calcExReward(exId, val, bonusMult = 1) {
+  const ex = getEx(exId);
+  const score = val * ex.mult * bonusMult;
+  return {
+    xp: Math.max(6, Math.round(score * 0.85)),
+    cr: Math.max(3, Math.round(score * 0.45))
+  };
+}
+function scaleReps(exId, base) {
+  const r2 = n => Math.max(4, Math.round(n / 2) * 2);
+  const r5 = n => Math.max(15, Math.round(n / 5) * 5);
+  switch (exId) {
+    case 'push_classic':   return Math.max(8, Math.round(base));
+    case 'push_wide':      return Math.max(8, Math.round(base * 0.95));
+    case 'push_narrow':    return Math.max(6, Math.round(base * 0.85));
+    case 'push_diamond':   return Math.max(5, Math.round(base * 0.65));
+    case 'push_decline':   return Math.max(6, Math.round(base * 0.75));
+    case 'push_pike':      return Math.max(5, Math.round(base * 0.65));
+    case 'push_archer':    return r2(base * 0.6);
+    case 'push_explosive': return Math.max(4, Math.round(base * 0.55));
+    case 'push_incline':   return r2(base * 1.3);
+    case 'squat':          return r5(base * 1.75);
+    case 'lunge':          return r2(base * 1.35);
+    case 'wall_sit':       return r5(20 + base * 2.4);
+    case 'plank':          return r5(20 + base * 2.5);
+    case 'side_plank':     return r5(20 + base * 2.0);
+    case 'crunch':         return r5(base * 1.7);
+    case 'leg_raise':      return r2(base * 1.05);
+    case 'bicycle':        return r5(base * 1.9);
+    case 'mountain':       return r5(base * 1.85);
+    default:               return Math.round(base);
+  }
+}
+
 // Coordinates aligned directly onto printed grid boxes & boss marks (1000x750)
 const CITIES = [
-  { id: 'white_orchard', name: 'Белый Сад', cells: 10, perCell: 10, x: 880, y: 591, req: [] },
-  { id: 'vyzima', name: 'Вызима', cells: 15, perCell: 10, x: 620, y: 606, req: ['b:griffin'] },
-  { id: 'velen', name: 'Вроницы / Велен', cells: 12, perCell: 12, x: 620, y: 465, req: ['b:griffin', 'c:vyzima'] },
-  { id: 'vengerberg', name: 'Венгерберг', cells: 15, perCell: 15, x: 852, y: 404, req: ['b:griffin'] },
-  { id: 'cintra', name: 'Цинтра', cells: 15, perCell: 12, x: 389, y: 516, req: ['b:water_hag', 'b:leshen'] },
-  { id: 'nilfgaard', name: 'Нильфгаард', cells: 25, perCell: 15, x: 263, y: 569, req: ['c:cintra'] },
-  { id: 'oxenfurt', name: 'Оксенфурт', cells: 15, perCell: 15, x: 504, y: 340, req: ['b:fiend', 'c:vengerberg'] },
-  { id: 'tretogor', name: 'Третогор', cells: 15, perCell: 18, x: 444, y: 218, req: ['c:oxenfurt'] },
-  { id: 'novigrad', name: 'Новиград', cells: 20, perCell: 18, x: 254, y: 269, req: ['b:katakan', 'c:tretogor'] },
-  { id: 'skellige', name: 'Скеллиге', cells: 15, perCell: 20, x: 125, y: 338, req: ['b:ice_giant'] },
-  { id: 'kaedwen', name: 'Каэдвен', cells: 15, perCell: 22, x: 661, y: 220, req: ['c:tretogor', 'c:oxenfurt', 'c:vengerberg'] },
-  { id: 'kaer_morhen', name: 'Каэр Морхен', cells: 30, perCell: 25, x: 890, y: 268, req: ['b:dragon'] }
+  { id: 'white_orchard', name: 'Белый Сад',       cells: 10, perCell: 10, tier: 1, x: 880, y: 591, req: [] },
+  { id: 'vyzima',        name: 'Вызима',          cells: 15, perCell: 11, tier: 1, x: 620, y: 606, req: ['b:griffin'] },
+  { id: 'velen',         name: 'Вроницы / Велен', cells: 12, perCell: 12, tier: 2, x: 620, y: 465, req: ['b:griffin', 'c:vyzima'] },
+  { id: 'vengerberg',    name: 'Венгерберг',      cells: 15, perCell: 14, tier: 2, x: 852, y: 404, req: ['b:griffin'] },
+  { id: 'cintra',        name: 'Цинтра',          cells: 15, perCell: 13, tier: 2, x: 389, y: 516, req: ['b:water_hag', 'b:leshen'] },
+  { id: 'nilfgaard',     name: 'Нильфгаард',      cells: 25, perCell: 16, tier: 4, x: 263, y: 569, req: ['c:cintra'] },
+  { id: 'oxenfurt',      name: 'Оксенфурт',       cells: 15, perCell: 15, tier: 3, x: 504, y: 340, req: ['b:fiend', 'c:vengerberg'] },
+  { id: 'tretogor',      name: 'Третогор',        cells: 15, perCell: 17, tier: 3, x: 444, y: 218, req: ['c:oxenfurt'] },
+  { id: 'novigrad',      name: 'Новиград',        cells: 20, perCell: 18, tier: 4, x: 254, y: 269, req: ['b:katakan', 'c:tretogor'] },
+  { id: 'skellige',      name: 'Скеллиге',        cells: 15, perCell: 20, tier: 4, x: 125, y: 338, req: ['b:ice_giant'] },
+  { id: 'kaedwen',       name: 'Каэдвен',         cells: 15, perCell: 21, tier: 5, x: 661, y: 220, req: ['c:tretogor', 'c:oxenfurt', 'c:vengerberg'] },
+  { id: 'kaer_morhen',   name: 'Каэр Морхен',     cells: 30, perCell: 24, tier: 6, x: 890, y: 268, req: ['b:dragon'] }
 ];
 
 const BOSSES = [
-  { id: 'griffin', name: 'Грифон', reps: 35, xp: 80, cr: 50, x: 750, y: 562, req: ['c:white_orchard'] },
-  { id: 'water_hag', name: 'Водная баба', reps: 35, xp: 80, cr: 50, x: 485, y: 581, req: ['c:vyzima'] },
-  { id: 'leshen', name: 'Леший', reps: 40, xp: 100, cr: 60, x: 488, y: 456, req: ['c:velen', 'c:cintra'] },
-  { id: 'fiend', name: 'Бес', reps: 45, xp: 110, cr: 70, x: 600, y: 336, req: ['c:velen'] },
-  { id: 'katakan', name: 'Катакан', reps: 50, xp: 130, cr: 85, x: 342, y: 339, req: ['c:oxenfurt', 'c:cintra'] },
-  { id: 'ice_giant', name: 'Ледяной великан', reps: 55, xp: 150, cr: 100, x: 220, y: 434, req: ['c:novigrad', 'c:cintra'] },
-  { id: 'dragon', name: 'Дракон', reps: 60, xp: 180, cr: 120, x: 718, y: 269, req: ['c:kaedwen', 'c:vengerberg'] },
-  { id: 'km_boss', name: 'Финал: Каэр Морхен', reps: 70, xp: 300, cr: 250, x: 816, y: 194, req: ['c:kaer_morhen'] }
+  { id: 'griffin',   name: 'Грифон',              reps: 35, xp: 80,  cr: 50,  x: 750, y: 562, req: ['c:white_orchard'] },
+  { id: 'water_hag', name: 'Водная баба',         reps: 35, xp: 80,  cr: 50,  x: 485, y: 581, req: ['c:vyzima'] },
+  { id: 'leshen',    name: 'Леший',               reps: 40, xp: 100, cr: 60,  x: 488, y: 456, req: ['c:velen', 'c:cintra'] },
+  { id: 'fiend',     name: 'Бес',                 reps: 45, xp: 110, cr: 70,  x: 600, y: 336, req: ['c:velen'] },
+  { id: 'katakan',   name: 'Катакан',             reps: 50, xp: 130, cr: 85,  x: 342, y: 339, req: ['c:oxenfurt', 'c:cintra'] },
+  { id: 'ice_giant', name: 'Ледяной великан',     reps: 55, xp: 150, cr: 100, x: 220, y: 434, req: ['c:novigrad', 'c:cintra'] },
+  { id: 'dragon',    name: 'Дракон',              reps: 60, xp: 180, cr: 120, x: 718, y: 269, req: ['c:kaedwen', 'c:vengerberg'] },
+  { id: 'km_boss',   name: 'Финал: Каэр Морхен',  reps: 70, xp: 300, cr: 250, x: 816, y: 194, req: ['c:kaer_morhen'] }
 ];
 
+const ROAD_TERRAINS = {
+  tract:    { name: 'Тракт',         ico: '🛤️', seq: ['push_classic', 'squat', 'push_wide', 'crunch', 'push_diamond'] },
+  swamp:    { name: 'Болото',        ico: '🌿', seq: ['plank', 'mountain', 'push_narrow', 'squat', 'side_plank'] },
+  hills:    { name: 'Холмы',         ico: '⛰️', seq: ['squat', 'push_decline', 'lunge', 'crunch', 'push_classic'] },
+  forest:   { name: 'Лесная чаща',   ico: '🌲', seq: ['push_wide', 'bicycle', 'push_diamond', 'lunge', 'plank'] },
+  pass:     { name: 'Перевал',       ico: '🏔️', seq: ['push_pike', 'wall_sit', 'push_decline', 'leg_raise', 'push_diamond'] },
+  outpost:  { name: 'Застава',       ico: '⚔️', seq: ['push_classic', 'push_diamond', 'push_explosive', 'leg_raise', 'push_narrow'] },
+  sea:      { name: 'Морской путь',  ico: '🌊', seq: ['push_wide', 'plank', 'squat', 'leg_raise', 'push_decline'] },
+  ridge:    { name: 'Горный хребет', ico: '🐉', seq: ['push_archer', 'push_diamond', 'push_pike', 'plank', 'push_explosive'] }
+};
+
 const ROADS = [
-  ['c:white_orchard','b:griffin'], ['b:griffin','c:vyzima'], ['b:griffin','c:velen'], ['b:griffin','c:vengerberg'],
-  ['c:vyzima','c:velen'], ['c:vyzima','b:water_hag'], ['b:water_hag','c:cintra'], ['c:cintra','c:nilfgaard'],
-  ['c:velen','b:leshen'], ['b:leshen','c:cintra'], ['c:velen','b:fiend'], ['b:fiend','c:oxenfurt'],
-  ['c:vengerberg','c:oxenfurt'], ['c:oxenfurt','c:tretogor'], ['c:oxenfurt','b:katakan'], ['c:cintra','b:katakan'],
-  ['b:katakan','c:novigrad'], ['c:tretogor','c:novigrad'], ['c:novigrad','b:ice_giant'], ['c:cintra','b:ice_giant'],
-  ['b:ice_giant','c:skellige'], ['c:tretogor','c:kaedwen'], ['c:oxenfurt','c:kaedwen'], ['c:vengerberg','c:kaedwen'],
-  ['c:kaedwen','b:dragon'], ['c:vengerberg','b:dragon'], ['b:dragon','c:kaer_morhen'], ['c:kaer_morhen','b:km_boss']
+  { id: 'r00', a: 'c:white_orchard', b: 'b:griffin',     terrain: 'tract',   base: 10, count: 3 },
+  { id: 'r01', a: 'b:griffin',       b: 'c:vyzima',      terrain: 'hills',   base: 11, count: 3 },
+  { id: 'r02', a: 'b:griffin',       b: 'c:velen',       terrain: 'swamp',   base: 12, count: 4 },
+  { id: 'r03', a: 'b:griffin',       b: 'c:vengerberg',  terrain: 'forest',  base: 13, count: 4 },
+  { id: 'r04', a: 'c:vyzima',        b: 'c:velen',       terrain: 'swamp',   base: 12, count: 3 },
+  { id: 'r05', a: 'c:vyzima',        b: 'b:water_hag',   terrain: 'swamp',   base: 12, count: 3 },
+  { id: 'r06', a: 'b:water_hag',     b: 'c:cintra',      terrain: 'tract',   base: 13, count: 3 },
+  { id: 'r07', a: 'c:cintra',        b: 'c:nilfgaard',   terrain: 'outpost', base: 16, count: 4 },
+  { id: 'r08', a: 'c:velen',         b: 'b:leshen',      terrain: 'forest',  base: 13, count: 3 },
+  { id: 'r09', a: 'b:leshen',        b: 'c:cintra',      terrain: 'forest',  base: 13, count: 3 },
+  { id: 'r10', a: 'c:velen',         b: 'b:fiend',       terrain: 'hills',   base: 14, count: 3 },
+  { id: 'r11', a: 'b:fiend',         b: 'c:oxenfurt',    terrain: 'tract',   base: 14, count: 3 },
+  { id: 'r12', a: 'c:vengerberg',    b: 'c:oxenfurt',    terrain: 'tract',   base: 15, count: 5 },
+  { id: 'r13', a: 'c:oxenfurt',      b: 'c:tretogor',    terrain: 'hills',   base: 16, count: 3 },
+  { id: 'r14', a: 'c:oxenfurt',      b: 'b:katakan',     terrain: 'forest',  base: 16, count: 4 },
+  { id: 'r15', a: 'c:cintra',        b: 'b:katakan',     terrain: 'outpost', base: 16, count: 4 },
+  { id: 'r16', a: 'b:katakan',       b: 'c:novigrad',    terrain: 'tract',   base: 17, count: 3 },
+  { id: 'r17', a: 'c:tretogor',      b: 'c:novigrad',    terrain: 'outpost', base: 17, count: 4 },
+  { id: 'r18', a: 'c:novigrad',      b: 'b:ice_giant',   terrain: 'sea',     base: 18, count: 4 },
+  { id: 'r19', a: 'c:cintra',        b: 'b:ice_giant',   terrain: 'sea',     base: 18, count: 4 },
+  { id: 'r20', a: 'b:ice_giant',     b: 'c:skellige',    terrain: 'pass',    base: 19, count: 3 },
+  { id: 'r21', a: 'c:tretogor',      b: 'c:kaedwen',     terrain: 'pass',    base: 19, count: 4 },
+  { id: 'r22', a: 'c:oxenfurt',      b: 'c:kaedwen',     terrain: 'hills',   base: 18, count: 4 },
+  { id: 'r23', a: 'c:vengerberg',    b: 'c:kaedwen',     terrain: 'pass',    base: 19, count: 5 },
+  { id: 'r24', a: 'c:kaedwen',       b: 'b:dragon',      terrain: 'outpost', base: 20, count: 3 },
+  { id: 'r25', a: 'c:vengerberg',    b: 'b:dragon',      terrain: 'ridge',   base: 20, count: 4 },
+  { id: 'r26', a: 'b:dragon',        b: 'c:kaer_morhen', terrain: 'ridge',   base: 22, count: 4 },
+  { id: 'r27', a: 'c:kaer_morhen',   b: 'b:km_boss',     terrain: 'ridge',   base: 24, count: 3 }
 ];
+
+const _roadStepsCache = {};
+function getRoadSteps(road) {
+  if (_roadStepsCache[road.id]) return _roadStepsCache[road.id];
+  const t = ROAD_TERRAINS[road.terrain] || ROAD_TERRAINS.tract;
+  const shift = parseInt(road.id.slice(1), 10) % t.seq.length;
+  const steps = [];
+  for (let i = 0; i < road.count; i++) {
+    let ex = t.seq[(i + shift) % t.seq.length];
+    // Keep early tier approachable while still introducing diamond pushups
+    if (road.base <= 11 && ex === 'push_decline') ex = 'push_incline';
+    // Guarantee at least one pushup cell on every road
+    if (i === road.count - 1 && !steps.some(s => getEx(s.ex).cat === 'pushup') && getEx(ex).cat !== 'pushup') {
+      ex = road.base >= 14 ? 'push_diamond' : 'push_classic';
+    }
+    const val = scaleReps(ex, road.base + (i === road.count - 1 ? 1 : 0));
+    steps.push({ ex, val });
+  }
+  _roadStepsCache[road.id] = steps;
+  return steps;
+}
+
+const CITY_PHASE_POOLS = {
+  1: [
+    { name: 'Внешний ров',  pool: ['squat', 'push_classic', 'crunch', 'push_incline'] },
+    { name: 'Штурм ворот',  pool: ['push_classic', 'push_wide', 'push_narrow', 'squat'] },
+    { name: 'Бой на стенах',pool: ['plank', 'crunch', 'lunge', 'mountain'] },
+    { name: 'Цитадель',     pool: ['push_diamond', 'push_classic', 'plank'] }
+  ],
+  2: [
+    { name: 'Внешний ров',  pool: ['squat', 'push_classic', 'lunge', 'crunch'] },
+    { name: 'Штурм ворот',  pool: ['push_wide', 'push_diamond', 'push_narrow', 'push_classic'] },
+    { name: 'Бой на стенах',pool: ['plank', 'bicycle', 'push_decline', 'mountain'] },
+    { name: 'Цитадель',     pool: ['push_diamond', 'leg_raise', 'push_wide', 'plank'] }
+  ],
+  3: [
+    { name: 'Внешний ров',  pool: ['squat', 'lunge', 'push_classic', 'bicycle'] },
+    { name: 'Штурм ворот',  pool: ['push_diamond', 'push_wide', 'push_decline', 'push_narrow'] },
+    { name: 'Бой на стенах',pool: ['plank', 'side_plank', 'mountain', 'wall_sit'] },
+    { name: 'Цитадель',     pool: ['push_pike', 'push_diamond', 'leg_raise', 'push_classic'] }
+  ],
+  4: [
+    { name: 'Внешний ров',  pool: ['squat', 'push_wide', 'lunge', 'mountain'] },
+    { name: 'Штурм ворот',  pool: ['push_diamond', 'push_decline', 'push_explosive', 'push_narrow'] },
+    { name: 'Бой на стенах',pool: ['plank', 'wall_sit', 'leg_raise', 'bicycle'] },
+    { name: 'Цитадель',     pool: ['push_pike', 'push_diamond', 'push_explosive', 'plank'] }
+  ],
+  5: [
+    { name: 'Внешний ров',  pool: ['squat', 'push_decline', 'lunge', 'bicycle'] },
+    { name: 'Штурм ворот',  pool: ['push_diamond', 'push_pike', 'push_explosive', 'push_wide'] },
+    { name: 'Бой на стенах',pool: ['plank', 'side_plank', 'leg_raise', 'wall_sit'] },
+    { name: 'Цитадель',     pool: ['push_archer', 'push_diamond', 'push_explosive', 'plank'] }
+  ],
+  6: [
+    { name: 'Внешний ров',  pool: ['squat', 'push_classic', 'lunge', 'mountain'] },
+    { name: 'Штурм ворот',  pool: ['push_diamond', 'push_decline', 'push_pike', 'push_narrow'] },
+    { name: 'Бой на стенах',pool: ['plank', 'side_plank', 'leg_raise', 'wall_sit'] },
+    { name: 'Цитадель',     pool: ['push_archer', 'push_explosive', 'push_diamond', 'push_pike'] }
+  ]
+};
+
+const _cityPlanCache = {};
+function getCityPlan(city) {
+  if (_cityPlanCache[city.id]) return _cityPlanCache[city.id];
+  const tpl = CITY_PHASE_POOLS[city.tier || 1] || CITY_PHASE_POOLS[1];
+  const n = city.cells;
+  const baseSz = Math.floor(n / 4);
+  const rem = n % 4;
+  const phases = [];
+  const cells = [];
+  let idx = 0;
+  for (let p = 0; p < 4; p++) {
+    const cnt = baseSz + (p < rem ? 1 : 0);
+    const ph = { name: tpl[p].name, indices: [] };
+    for (let k = 0; k < cnt; k++) {
+      const ex = tpl[p].pool[k % tpl[p].pool.length];
+      const val = scaleReps(ex, city.perCell + (p === 3 ? 1 : 0));
+      cells.push({ idx, phase: p, phaseName: ph.name, ex, val });
+      ph.indices.push(idx);
+      idx++;
+    }
+    phases.push(ph);
+  }
+  _cityPlanCache[city.id] = { phases, cells };
+  return _cityPlanCache[city.id];
+}
+
+function findRoadBetween(ref1, ref2) {
+  return ROADS.find(r => (r.a === ref1 && r.b === ref2) || (r.a === ref2 && r.b === ref1));
+}
+function getNodeRoads(ref) {
+  return ROADS.filter(r => r.a === ref || r.b === ref);
+}
+function getNodeLabel(ref) {
+  const n = getNodePos(ref);
+  return n ? n.name : ref;
+}
+function cellKeyOf(kind, targetId, idx) {
+  return `${kind}:${targetId}:${idx}`;
+}
+function applyCellModifiers(exId, baseVal, isDone = false) {
+  if (isDone) return baseVal;
+  let v = baseVal;
+  if (state.easyMode) v *= 0.75;
+  if (state.owlActive) v *= 0.75;
+  const u = getEx(exId).unit;
+  return u === 'сек' ? Math.max(15, Math.round(v / 5) * 5) : Math.max(3, Math.round(v));
+}
+function getEffectiveRoadStep(road, idx) {
+  const base = getRoadSteps(road)[idx];
+  const key = cellKeyOf('r', road.id, idx);
+  const ov = state.map && state.map.overrides && state.map.overrides[key];
+  const ex = ov ? ov.ex : base.ex;
+  const rawVal = ov ? ov.val : base.val;
+  const isDone = !!((state.map && state.map.roads && state.map.roads[road.id] || [])[idx]);
+  const val = applyCellModifiers(ex, rawVal, isDone);
+  const partial = isDone ? 0 : ((state.map && state.map.partial && state.map.partial[key]) || 0);
+  return { ex, rawVal, val, partial, key, overridden: !!ov, isDone };
+}
+function getEffectiveCityCell(city, idx) {
+  const base = getCityPlan(city).cells[idx];
+  const key = cellKeyOf('c', city.id, idx);
+  const ov = state.map && state.map.overrides && state.map.overrides[key];
+  const ex = ov ? ov.ex : base.ex;
+  const rawVal = ov ? ov.val : base.val;
+  const isDone = !!((state.map && state.map.cells && state.map.cells[city.id] || [])[idx]);
+  const val = applyCellModifiers(ex, rawVal, isDone);
+  const partial = isDone ? 0 : ((state.map && state.map.partial && state.map.partial[key]) || 0);
+  return { idx, phase: base.phase, phaseName: base.phaseName, ex, rawVal, val, partial, key, overridden: !!ov, isDone };
+}
+function isBlizzardActive() { return (state.blizzardUntil || 0) > Date.now(); }
+function mapCrowns(cr) { return isBlizzardActive() ? Math.round(cr * 1.5) : cr; }
+function consumeOwlIfActive() {
+  if (state.owlActive) {
+    state.owlActive = false;
+    return true;
+  }
+  return false;
+}
+function getRerollCost() { return (state.rerollsUsedToday || 0) < 1 ? 0 : 8; }
+function getTargetStatus(ref) {
+  if (!ref) return null;
+  if (ref.kind === 'c') {
+    const c = CITIES.find(x => x.id === ref.id);
+    if (!c) return null;
+    const arr = (state.map.cells && state.map.cells[c.id]) || [];
+    const filled = arr.filter(Boolean).length;
+    const raid = !!(state.map.raids && state.map.raids[c.id]);
+    const open = isUnlocked(c, 'c');
+    const done = filled >= c.cells && !raid;
+    let nextIdx = -1;
+    for (let i = 0; i < c.cells; i++) { if (!arr[i]) { nextIdx = i; break; } }
+    return { kind: 'c', id: c.id, obj: c, filled, total: c.cells, open, done, raid, nextIdx, x: c.x, y: c.y };
+  }
+  if (ref.kind === 'r') {
+    const r = ROADS.find(x => x.id === ref.id);
+    if (!r) return null;
+    const arr = (state.map.roads && state.map.roads[r.id]) || [];
+    const filled = arr.filter(Boolean).length;
+    const open = isRoadOpen(r);
+    const done = filled >= r.count;
+    let nextIdx = -1;
+    for (let i = 0; i < r.count; i++) { if (!arr[i]) { nextIdx = i; break; } }
+    const pa = getNodePos(r.a), pb = getNodePos(r.b);
+    return { kind: 'r', id: r.id, obj: r, filled, total: r.count, open, done, raid: false, nextIdx, x: (pa.x + pb.x) / 2, y: (pa.y + pb.y) / 2 };
+  }
+  return null;
+}
+function getActiveTarget() {
+  if (state.activeTarget) {
+    const st = getTargetStatus(state.activeTarget);
+    if (st && st.open && !st.done && st.nextIdx !== -1) return st;
+  }
+  // 1. Raided cities
+  const raidId = Object.keys(state.map.raids || {})[0];
+  if (raidId) {
+    const st = getTargetStatus({ kind: 'c', id: raidId });
+    if (st && !st.done && st.nextIdx !== -1) return st;
+  }
+  // 2. Open targets already in progress (prefer roads first, then cities)
+  const openRoads = ROADS.map(r => getTargetStatus({ kind: 'r', id: r.id })).filter(s => s && s.open && !s.done);
+  const openCities = CITIES.map(c => getTargetStatus({ kind: 'c', id: c.id })).filter(s => s && s.open && !s.done);
+  const progRoad = openRoads.find(s => s.filled > 0);
+  if (progRoad) return progRoad;
+  const progCity = openCities.find(s => s.filled > 0);
+  if (progCity) return progCity;
+  // 3. First available open city or road
+  if (openCities.length) return openCities[0];
+  if (openRoads.length) return openRoads[0];
+  return null;
+}
+function setActiveTarget(kind, id, silent = false) {
+  state.activeTarget = { kind, id };
+  saveState();
+  renderAll();
+  if (!silent) {
+    haptic('success');
+    const st = getTargetStatus(state.activeTarget);
+    const nm = st ? (kind === 'c' ? st.obj.name : `${getNodeLabel(st.obj.a)} ↔ ${getNodeLabel(st.obj.b)}`) : '';
+    showToast(`📌 Активная цель: ${nm}`);
+  }
+}
+
 
 const SKILL_TREES = [
   {
@@ -966,7 +1523,9 @@ const DAILY_CONTRACTS_POOL = [
   { title: 'Пройти «Bring Sally Up» (сколько выдержишь)', branch: 'str', xp: 75, cr: 55 },
   { title: 'Планка суммарно 3 минуты за день', branch: 'str', xp: 55, cr: 35 },
   { title: '100 приседаний за день (можно подходами)', branch: 'str', xp: 65, cr: 45 },
-  { title: 'Выпить всю норму воды строго до 20:00', branch: 'alc', xp: 50, cr: 35 },
+  { title: 'Комбо-сет: 15 отж. + 25 присед. + 45с планки (2 круга)', branch: 'str', xp: 75, cr: 50 },
+  { title: 'Сет на пресс: 30 скручиваний + 20 подъёмов ног + 40 велосипед', branch: 'str', xp: 60, cr: 40 },
+  { title: 'Пройти целиком любую тропу между узлами на карте', branch: 'str', xp: 70, cr: 45 },
   { title: 'Ни одного жидкого сахара и сладкого за день', branch: 'alc', xp: 65, cr: 45 },
   { title: 'Добрать 180+ г белка без профицита калорий', branch: 'alc', xp: 70, cr: 50 },
   { title: 'Растяжка / мобильность плеч и спины 15 минут', branch: 'str', xp: 50, cr: 35 },
@@ -982,9 +1541,11 @@ const DAILY_CONTRACTS_POOL = [
 ];
 
 const ELIXIRS = [
-  { id: 'swallow', icon: '🧪', name: 'Ласточка', cost: 80, desc: 'Заморозка стрика на 1 пропущенный день. Срабатывает автоматически.' },
-  { id: 'thunder', icon: '⚡', name: 'Гром', cost: 70, desc: 'Даёт ×2 к получаемому XP на 90 минут. Пей перед тренировкой.' },
-  { id: 'cat', icon: '🐱', name: 'Кошка', cost: 60, desc: 'Мгновенно отбивает все набеги на карте, либо даёт щит от набегов на 3 дня.' }
+  { id: 'swallow',  icon: '🧪', name: 'Ласточка', cost: 80, desc: 'Заморозка стрика на 1 пропущенный день. Срабатывает автоматически.' },
+  { id: 'thunder',  icon: '⚡', name: 'Гром',     cost: 70, desc: 'Даёт ×2 к получаемому XP на 90 минут. Пей перед тренировкой.' },
+  { id: 'cat',      icon: '🐱', name: 'Кошка',    cost: 60, desc: 'Мгновенно отбивает все набеги на карте, либо даёт щит от набегов на 3 дня.' },
+  { id: 'owl',      icon: '🦉', name: 'Неясыть',  cost: 45, desc: 'Срезает цену следующей клетки осады или тропы на 25%.' },
+  { id: 'blizzard', icon: '❄️', name: 'Пурга',    cost: 75, desc: 'Даёт +50% крон за клетки, тропы и захват городов на 24 часа.' }
 ];
 
 const ACHIEVEMENTS = [
@@ -999,7 +1560,12 @@ const ACHIEVEMENTS = [
   { id: 'skill_3', icon: '🌳', name: 'Мастер клинка', desc: 'Открой 3 навыка в дереве', check: s => (s.skills || []).length >= 3, cr: 70 },
   { id: 'alchemist', icon: '🧪', name: 'Алхимик', desc: 'Купи любой эликсир', check: s => (s.elixirsBought || 0) >= 1, cr: 35 },
   { id: 'lvl_5', icon: '🐺', name: 'Школа Волка', desc: 'Достигни 5-го уровня', check: s => calcLevel(s.xpTotal).lvl >= 5, cr: 100 },
-  { id: 'rich', icon: '🪙', name: 'Полный кошель', desc: 'Накопи 300 крон', check: s => s.crowns >= 300, cr: 50 }
+  { id: 'rich',        icon: '🪙', name: 'Полный кошель',   desc: 'Накопи 300 крон',               check: s => s.crowns >= 300, cr: 50 },
+  { id: 'road_1',      icon: '🛤️', name: 'Первопроходец',   desc: 'Пройди первую тропу на карте',  check: s => countClearedRoads(s) >= 1, cr: 40 },
+  { id: 'diamond_100', icon: '💎', name: 'Алмазная грань',  desc: '100 алмазных отжиманий всего',  check: s => ((s.exTotals && s.exTotals.push_diamond) || 0) >= 100, cr: 75 },
+  { id: 'plank_1800',  icon: '🪵', name: 'Железный кор',    desc: '30 минут в планке суммарно',    check: s => sumCategoryTotal('plank', s) >= 1800, cr: 85 },
+  { id: 'squat_1000',  icon: '🦵', name: 'Стальные ноги',   desc: '1 000 повторений на ноги',      check: s => sumCategoryTotal('squat', s) >= 1000, cr: 90 },
+  { id: 'abs_1000',    icon: '🔥', name: 'Панцирь грифона', desc: '1 000 повторений на пресс',     check: s => sumCategoryTotal('abs', s) >= 1000, cr: 90 }
 ];
 
 // ==================== DATE HELPERS ====================
@@ -1027,7 +1593,7 @@ function uid() { return Math.random().toString(36).slice(2, 9); }
 function defaultState() {
   const t = todayStr();
   return {
-    v: 3,
+    v: 5,
     updatedAt: 0,
     name: 'Ринат',
     crowns: 0,
@@ -1040,26 +1606,32 @@ function defaultState() {
     shiftAnchor: '2026-10-29',
     mode: getShiftTypeForDate(t, '2026-10-29'),
     freeMode: false,
+    easyMode: false,
+    formToMap: true,
     hardcoreRaids: false,
+    rerollsUsedToday: 0,
+    activeTarget: null,
     mapStyle: 'parchment',
     proteinGoal: 180,
     proteinToday: 0,
     proteinRewarded: false,
-    waterGoal: 3000,
-    waterToday: 0,
-    waterRewarded: false,
-    elixirs: { swallow: 0, thunder: 0, cat: 0 },
+    elixirs: { swallow: 0, thunder: 0, cat: 0, owl: 0, blizzard: 0 },
     elixirsBought: 0,
     thunderUntil: 0,
+    owlActive: false,
+    blizzardUntil: 0,
     raidShieldUntil: null,
     dailyContract: null, // { date, title, branch, xp, cr, done, rerolls }
     skills: [],
-    dailyStats: {}, // { 'YYYY-MM-DD': { xp, cr, pushups, protein, water } }
+    dailyStats: {}, // { 'YYYY-MM-DD': { xp, cr, pushups, squat, plank, abs, protein } }
     lastWeeklyShown: null,
     timerSound: true,
     targetWeight: 98.0,
     bestPushups: 0,
     totalPushups: 0,
+    exTotals: {},
+    exRecords: {},
+    cityView: 'grid',
     weights: [{ date: t, val: 111.0 }],
     lifts: [
       { id: 'l1', name: 'Жим лёжа', weight: 80, reps: 8, pr: 80, history: [{ date: t, w: 80, r: 8 }] },
@@ -1068,22 +1640,23 @@ function defaultState() {
       { id: 'l4', name: 'Жим гантелей сидя', weight: 22, reps: 10, pr: 22, history: [{ date: t, w: 22, r: 10 }] }
     ],
     quests: [
-      { id: 'd1', type: 'daily', title: 'Закрыть 3 клетки отжиманий', branch: 'str', xp: 30, cr: 15, mode: 'all', done: false },
+      { id: 'd1', type: 'daily', title: 'Закрыть 3 клетки на Тропе (путь или осада)', branch: 'str', xp: 30, cr: 15, mode: 'all', done: false },
       { id: 'd2', type: 'daily', title: 'Силовая тренировка в зале', branch: 'str', xp: 60, cr: 35, mode: 'off', done: false },
       { id: 'd3', type: 'daily', title: 'Норма белка — 180 г', branch: 'alc', xp: 35, cr: 20, mode: 'all', done: false },
       { id: 'd4', type: 'daily', title: 'День в дефиците без лишнего масла', branch: 'alc', xp: 30, cr: 15, mode: 'all', done: false },
-      { id: 'd5', type: 'daily', title: 'Выпить норму воды', branch: 'alc', xp: 15, cr: 10, mode: 'all', done: false },
       { id: 'd6', type: 'daily', title: 'Лечь спать вовремя', branch: 'alc', xp: 25, cr: 15, mode: 'all', done: false },
       { id: 'd7', type: 'daily', title: 'Почитать бумажную книгу 20–30 мин', branch: 'wis', xp: 25, cr: 15, mode: 'all', done: false },
       { id: 'd8', type: 'daily', title: 'Закрыть смену по плану', branch: 'lea', xp: 40, cr: 25, mode: 'shift', done: false },
       { id: 'd9', type: 'daily', title: 'Порядок в задачах и отчётах', branch: 'lea', xp: 30, cr: 15, mode: 'shift', done: false },
       { id: 'd10', type: 'daily', title: 'Шаг по своему проекту', branch: 'gld', xp: 40, cr: 25, mode: 'all', done: false },
-      { id: 's1', type: 'story', title: 'Взять Белый Сад и пройти Грифона (35)', branch: 'str', xp: 120, cr: 80, mode: 'all', done: false },
+      { id: 's1', type: 'story', title: 'Взять Белый Сад, тропу и Грифона (35)', branch: 'str', xp: 120, cr: 80, mode: 'all', done: false },
       { id: 's2', type: 'story', title: '3 силовые тренировки за неделю', branch: 'str', xp: 100, cr: 60, mode: 'all', done: false },
       { id: 's3', type: 'story', title: 'Дочитать текущую книгу', branch: 'wis', xp: 120, cr: 70, mode: 'all', done: false },
       { id: 's4', type: 'story', title: 'Неделя без срывов по питанию', branch: 'alc', xp: 150, cr: 90, mode: 'all', done: false }
     ],
-    map: { cells: {}, bosses: [], raids: {}, lastMapActivity: null },
+    map: { cells: {}, roads: {}, bosses: [], raids: {}, lastMapActivity: null, overrides: {}, partial: {} },
+    gymSession: [],
+    gymWorkouts: [],
     rewards: [
       { id: 'r1', title: 'Кофе / вкусный чай вне плана', cost: 60 },
       { id: 'r2', title: 'Вечер полного чилла в играх', cost: 120 },
@@ -1104,14 +1677,36 @@ let lastPayloadBytes = 0;
 let currentTab = 'quests';
 let heroSub = 'profile';
 let mapZoom = 1;
+let selectedExId = 'push_classic';
 
 // ==================== DAILY STATS TRACKER ====================
 function ensureDayStat(dateStr = todayStr()) {
   if (!state.dailyStats) state.dailyStats = {};
   if (!state.dailyStats[dateStr]) {
-    state.dailyStats[dateStr] = { xp: 0, cr: 0, pushups: 0, protein: 0, water: 0 };
+    state.dailyStats[dateStr] = { xp: 0, cr: 0, pushups: 0, squat: 0, plank: 0, abs: 0, protein: 0 };
   }
-  return state.dailyStats[dateStr];
+  const st = state.dailyStats[dateStr];
+  if (st.squat === undefined) st.squat = 0;
+  if (st.plank === undefined) st.plank = 0;
+  if (st.abs === undefined) st.abs = 0;
+  return st;
+}
+function applyExerciseVolume(exId, delta, dateStr = todayStr()) {
+  const ex = getEx(exId);
+  if (!state.exTotals) state.exTotals = {};
+  state.exTotals[exId] = Math.max(0, (state.exTotals[exId] || 0) + delta);
+  const ds = ensureDayStat(dateStr);
+  if (ex.cat === 'pushup') {
+    state.totalPushups = Math.max(0, (state.totalPushups || 0) + delta);
+    ds.pushups = Math.max(0, (ds.pushups || 0) + delta);
+  } else {
+    ds[ex.cat] = Math.max(0, (ds[ex.cat] || 0) + delta);
+  }
+}
+function sumCategoryTotal(cat, s = state) {
+  if (cat === 'pushup') return (s && s.totalPushups) || 0;
+  const t = (s && s.exTotals) || {};
+  return Object.keys(EXERCISES).reduce((acc, id) => EXERCISES[id].cat === cat ? acc + (t[id] || 0) : acc, 0);
 }
 function pruneDailyStats() {
   const keys = Object.keys(state.dailyStats || {}).sort();
@@ -1189,13 +1784,35 @@ function saveState(immediate = false) {
 }
 
 function migrateState(raw) {
+  const prevV = raw.v || 0;
   const base = defaultState();
   const s = Object.assign(base, raw);
-  s.v = 3;
+  s.v = 5;
+  delete s.waterGoal;
+  delete s.waterToday;
+  delete s.waterRewarded;
+  if (prevV < 4 && Array.isArray(s.quests)) {
+    s.quests = s.quests.filter(q => q.id !== 'd5');
+  }
   s.branches = Object.assign({ str: 0, alc: 0, wis: 0, lea: 0, gld: 0 }, raw.branches || {});
-  s.map = Object.assign({ cells: {}, bosses: [], raids: {}, lastMapActivity: null }, raw.map || {});
+  s.map = Object.assign({ cells: {}, roads: {}, bosses: [], raids: {}, lastMapActivity: null, overrides: {}, partial: {} }, raw.map || {});
   if (!s.map.raids) s.map.raids = {};
-  s.elixirs = Object.assign({ swallow: 0, thunder: 0, cat: 0 }, raw.elixirs || {});
+  if (!s.map.roads) s.map.roads = {};
+  if (!s.map.overrides) s.map.overrides = {};
+  if (!s.map.partial) s.map.partial = {};
+  delete s.map.bossSteps;
+  if (s.easyMode === undefined) s.easyMode = false;
+  if (s.formToMap === undefined) s.formToMap = true;
+  if (typeof s.rerollsUsedToday !== 'number') s.rerollsUsedToday = 0;
+  if (!Array.isArray(s.gymSession)) s.gymSession = [];
+  if (!Array.isArray(s.gymWorkouts)) s.gymWorkouts = [];
+  if (s.owlActive === undefined) s.owlActive = false;
+  if (!s.blizzardUntil) s.blizzardUntil = 0;
+  if (!s.exTotals || typeof s.exTotals !== 'object') s.exTotals = {};
+  if (!s.exRecords || typeof s.exRecords !== 'object') s.exRecords = {};
+  if (s.bestPushups > 0 && !s.exRecords.push_classic) s.exRecords.push_classic = s.bestPushups;
+  if (!s.cityView) s.cityView = 'grid';
+  s.elixirs = Object.assign({ swallow: 0, thunder: 0, cat: 0, owl: 0, blizzard: 0 }, raw.elixirs || {});
   if (!Array.isArray(s.skills)) s.skills = [];
   if (!s.dailyStats || typeof s.dailyStats !== 'object') s.dailyStats = {};
   const t = todayStr();
@@ -1215,8 +1832,7 @@ function handleNewDay() {
     state.quests.forEach(q => { if (q.type === 'daily') q.done = false; });
     state.proteinToday = 0;
     state.proteinRewarded = false;
-    state.waterToday = 0;
-    state.waterRewarded = false;
+    state.rerollsUsedToday = 0;
     if (state.dailyContract && state.dailyContract.date !== t) state.dailyContract = null;
     if (state.autoShift) state.mode = getShiftTypeForDate(t, state.shiftAnchor);
 
@@ -1386,15 +2002,33 @@ function checkAchievements() {
 function countCityFilled(s, city) { return (s.map.cells[city.id] || []).filter(Boolean).length; }
 function isCityCaptured(s, city) { return countCityFilled(s, city) >= city.cells && !(s.map.raids && s.map.raids[city.id]); }
 function countCapturedCities(s) { return CITIES.filter(c => isCityCaptured(s, c)).length; }
+function countRoadFilled(s, road) { return ((s.map.roads && s.map.roads[road.id]) || []).filter(Boolean).length; }
+function isRoadDone(s, road) { return countRoadFilled(s, road) >= road.count; }
+function countClearedRoads(s) { return ROADS.filter(r => isRoadDone(s, r)).length; }
 function isReqMet(reqId) {
   const [kind, id] = reqId.split(':');
-  if (kind === 'c') return countCityFilled(state, CITIES.find(x => x.id === id)) >= CITIES.find(x => x.id === id).cells;
+  if (kind === 'c') {
+    const c = CITIES.find(x => x.id === id);
+    return !!c && countCityFilled(state, c) >= c.cells;
+  }
   if (kind === 'b') return state.map.bosses.includes(id);
   return false;
 }
-function isUnlocked(node) {
+function isRoadOpen(road) {
+  return !!(state.freeMode || isReqMet(road.a) || isReqMet(road.b) || countRoadFilled(state, road) > 0);
+}
+function isUnlocked(node, kind = null) {
   if (state.freeMode || !node.req || !node.req.length) return true;
-  return node.req.some(isReqMet);
+  const k = kind || (CITIES.some(x => x.id === node.id) ? 'c' : 'b');
+  const ref = `${k}:${node.id}`;
+  // Preserve access if user already has progress on this node
+  if (k === 'c' && countCityFilled(state, node) > 0) return true;
+  if (k === 'b' && state.map.bosses.includes(node.id)) return true;
+  return node.req.some(reqRef => {
+    if (!isReqMet(reqRef)) return false;
+    const road = findRoadBetween(reqRef, ref);
+    return road ? isRoadDone(state, road) : true;
+  });
 }
 
 // ==================== UI HELPERS ====================
@@ -1410,7 +2044,7 @@ function openModal(html) {
   document.getElementById('modalContent').innerHTML = html;
   document.getElementById('modalBackdrop').classList.add('open');
 }
-function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+function closeModal() { if (typeof stopStaticTimer === 'function') stopStaticTimer(); document.getElementById('modalBackdrop').classList.remove('open'); }
 function esc(s) {
   return String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 }
@@ -1421,7 +2055,7 @@ function switchTab(tab) {
   document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
   document.getElementById('tab-' + tab).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  if (tab === 'map') renderMap();
+  if (tab === 'map') { renderMap(); requestAnimationFrame(() => focusActiveOnMap(false)); }
   if (tab === 'hero') renderHero();
   if (tab === 'form') renderForm();
   if (tab === 'shop') renderShop();
@@ -1471,6 +2105,16 @@ function renderHeader() {
   if ((state.elixirs.swallow || 0) > 0) {
     buffs += `<span class="buff-chip buff-swallow">🧪${state.elixirs.swallow}</span> `;
   }
+  if (state.owlActive) {
+    buffs += `<span class="buff-chip buff-owl">🦉−25%</span> `;
+  }
+  if (isBlizzardActive()) {
+    const hrs = Math.max(1, Math.ceil((state.blizzardUntil - Date.now()) / 3600000));
+    buffs += `<span class="buff-chip buff-blizzard">❄️+50% ${hrs}ч</span> `;
+  }
+  if (state.easyMode) {
+    buffs += `<span class="buff-chip buff-easy">🌙×0.75</span> `;
+  }
   if (state.raidShieldUntil && todayStr() <= state.raidShieldUntil) {
     const dLeft = daysDiff(todayStr(), state.raidShieldUntil) + 1;
     buffs += `<span class="buff-chip buff-shield">🐱${dLeft}д</span>`;
@@ -1483,7 +2127,7 @@ function updateRaidDot() {
   document.getElementById('mapRaidDot').classList.toggle('show', hasRaid);
 }
 
-// ==================== PROTEIN & WATER ====================
+// ==================== PROTEIN ====================
 function addProtein(g) {
   state.proteinToday = Math.max(0, Math.round(state.proteinToday + g));
   ensureDayStat().protein = state.proteinToday;
@@ -1513,23 +2157,351 @@ function promptProtein() {
     </div>
   `);
 }
-function addWater(ml) {
-  state.waterToday = Math.max(0, Math.round(state.waterToday + ml));
-  ensureDayStat().water = state.waterToday;
-  haptic('light');
-  if (state.waterToday >= state.waterGoal && !state.waterRewarded) {
-    state.waterRewarded = true;
-    const q = state.quests.find(x => x.id === 'd5');
-    if (q && !q.done) {
-      q.done = true;
-      grantRewards('alc', q.xp, q.cr, `💧 Норма воды (${state.waterGoal} мл)`, { kind: 'quest', qid: 'd5' });
-    } else if (!q) {
-      grantRewards('alc', 15, 10, `💧 Норма воды (${state.waterGoal} мл)`);
-    }
-    haptic('success');
-    showToast(`💧 Норма воды выполнена!`);
+
+// ==================== ACTIVE GOAL CARD, REROLL & STATIC TIMER ====================
+function renderActiveGoalCard() {
+  const el = document.getElementById('activeGoalCard');
+  if (!el) return;
+  const t = getActiveTarget();
+  if (!t) {
+    el.innerHTML = `<div class="card-title"><span>🎯 Активная цель</span><span style="color:var(--emerald)">100%</span></div>
+      <div style="text-align:center;font-weight:700;padding:4px 0;">👑 Все тропы и города Континента пройдены!</div>`;
+    return;
   }
+  const isCity = t.kind === 'c';
+  const title = isCity ? `🏰 ${t.obj.name}` : `${(ROAD_TERRAINS[t.obj.terrain] || ROAD_TERRAINS.tract).ico} ${getNodeLabel(t.obj.a)} ↔ ${getNodeLabel(t.obj.b)}`;
+  const cell = isCity ? getEffectiveCityCell(t.obj, t.nextIdx) : getEffectiveRoadStep(t.obj, t.nextIdx);
+  const ex = getEx(cell.ex);
+  const pct = Math.min(100, Math.round((t.filled / t.total) * 100));
+  const rem = Math.max(1, cell.val - cell.partial);
+  const partPct = cell.partial > 0 ? Math.min(100, Math.round((cell.partial / cell.val) * 100)) : 0;
+  const subLabel = isCity ? `Фаза ${cell.phase + 1}: ${cell.phaseName}` : (ROAD_TERRAINS[t.obj.terrain] || ROAD_TERRAINS.tract).name;
+  const valHtml = cell.val !== cell.rawVal
+    ? `<span class="strike-dim">${fmtAmt(cell.ex, cell.rawVal)}</span><b style="color:var(--gold)">${fmtAmt(cell.ex, cell.val)}</b>`
+    : `<b style="color:var(--gold)">${fmtAmt(cell.ex, cell.val)}</b>`;
+  const isStatic = ex.unit === 'сек';
+  const closeCall = isCity ? `toggleCell('${t.id}',${t.nextIdx},false)` : `toggleRoadStep('${t.id}',${t.nextIdx},false)`;
+  const openCall = isCity ? `openCity('${t.id}')` : `openRoad('${t.id}')`;
+
+  el.innerHTML = `
+    <div class="card-title" style="margin-bottom:6px;">
+      <span>🎯 Активная цель</span>
+      <div style="display:flex;gap:4px;align-items:center;">
+        <button class="btn btn-xs ${state.easyMode ? '' : 'btn-secondary'}" onclick="toggleEasyMode(!state.easyMode)" title="Лёгкий день ×0.75">🌙×0.75</button>
+        <button class="btn btn-xs btn-secondary" onclick="openTargetPicker()">Сменить</button>
+        <button class="btn btn-xs btn-secondary" onclick="jumpToActiveOnMap()">🗺️</button>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;cursor:pointer;" onclick="${openCall}">
+      <div>
+        <div style="font-weight:800;font-size:14px;">${esc(title)}</div>
+        <div class="muted" style="font-size:10.5px;">${t.raid ? '🔥 Под набегом · ' : ''}${esc(subLabel)}${state.owlActive ? ' · <span style="color:#d6bcfa">🦉 −25%</span>' : ''}</div>
+      </div>
+      <div style="font-weight:800;color:var(--gold);font-size:13px;">${t.filled}/${t.total}</div>
+    </div>
+    <div class="goal-subbar"><div class="goal-subfill" style="width:${pct}%"></div></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:13px;font-weight:700;">Кл. ${t.nextIdx + 1}: ${ex.icon} ${esc(ex.name)} — ${valHtml}</div>
+        <div class="muted" style="font-size:10.5px;">${cell.partial > 0 ? `Зачтено: <b>${fmtAmt(cell.ex, cell.partial)}</b> · ост. <b>${fmtAmt(cell.ex, rem)}</b>` : esc(ex.tip)}</div>
+        ${cell.partial > 0 ? `<div class="partial-bar"><div class="partial-fill" style="width:${partPct}%"></div></div>` : ''}
+      </div>
+    </div>
+    <div style="display:flex;gap:5px;">
+      <button class="btn btn-sm" style="flex:1;" onclick="${closeCall}">✓ ${cell.partial > 0 ? `Добить (${fmtAmt(cell.ex, rem, true)})` : `Закрыть кл. ${t.nextIdx + 1}`}</button>
+      ${isStatic ? `<button class="btn btn-sm btn-emerald" onclick="openStaticTimer('${t.kind}','${t.id}',${t.nextIdx},${rem},'${cell.ex}',true)">▶ ${rem}с</button>` : ''}
+      <button class="btn btn-sm btn-secondary" onclick="quickRestFromModal(60)" title="Таймер отдыха 60с">⏱</button>
+      <button class="btn btn-sm btn-secondary" onclick="openRerollModal('${t.kind}','${t.id}',${t.nextIdx},true)" title="Заменить упражнение">🔄</button>
+    </div>
+  `;
+}
+
+function jumpToActiveOnMap() {
+  switchTab('map');
+  requestAnimationFrame(() => focusActiveOnMap(true));
+}
+
+function openTargetPicker() {
+  const cur = getActiveTarget();
+  const openCities = CITIES.map(c => getTargetStatus({ kind: 'c', id: c.id })).filter(s => s && s.open && !s.done);
+  const openRoads = ROADS.map(r => getTargetStatus({ kind: 'r', id: r.id })).filter(s => s && s.open && !s.done);
+  const mkBtn = s => {
+    const isCur = cur && cur.kind === s.kind && cur.id === s.id;
+    const nm = s.kind === 'c'
+      ? `🏰 ${s.obj.name}${s.raid ? ' 🔥' : ''}`
+      : `${(ROAD_TERRAINS[s.obj.terrain] || ROAD_TERRAINS.tract).ico} ${getNodeLabel(s.obj.a)} ↔ ${getNodeLabel(s.obj.b)}`;
+    return `<button class="btn btn-secondary btn-sm road-link-btn" style="${isCur ? 'border-color:var(--gold);background:rgba(212,175,55,0.12);' : ''}" onclick="setActiveTarget('${s.kind}','${s.id}');closeModal();">
+      <span>${esc(nm)}</span>
+      <b style="color:var(--gold)">${s.filled}/${s.total}${isCur ? ' 📌' : ''}</b>
+    </button>`;
+  };
+  openModal(`
+    <div class="modal-head"><h3>🎯 Выбрать активную цель</h3><button class="close-btn" onclick="closeModal()">×</button></div>
+    <p class="muted" style="margin-top:0;">Отображается на «Доске», подсвечивается на карте и принимает подходы с вкладки «Форма».</p>
+    ${openCities.length ? `<div class="muted" style="font-weight:700;margin:6px 0 4px;">Доступные города</div>${openCities.map(mkBtn).join('')}` : ''}
+    ${openRoads.length ? `<div class="muted" style="font-weight:700;margin:8px 0 4px;">Доступные тропы</div>${openRoads.map(mkBtn).join('')}` : ''}
+  `);
+}
+
+// ==================== REROLL CELL ====================
+function getSmartAlternatives(curExId, baseLevel) {
+  const curCat = getEx(curExId).cat;
+  const byCat = {
+    pushup: ['push_classic', 'push_wide', 'push_diamond', 'push_narrow', 'push_decline', 'push_pike', 'push_explosive'],
+    squat:  ['squat', 'lunge', 'wall_sit'],
+    plank:  ['plank', 'side_plank'],
+    abs:    ['crunch', 'leg_raise', 'bicycle', 'mountain']
+  };
+  const order = ['pushup', 'plank', 'abs', 'squat'].filter(c => c !== curCat);
+  order.push(curCat);
+  const seed = Math.floor(Math.random() * 100);
+  const picks = [];
+  for (const cat of order) {
+    const pool = byCat[cat].filter(id => id !== curExId && (baseLevel >= 14 || (id !== 'push_explosive' && id !== 'push_pike')));
+    if (!pool.length) continue;
+    const chosen = pool[seed % pool.length];
+    picks.push({ ex: chosen, val: scaleReps(chosen, baseLevel) });
+    if (picks.length >= 4) break;
+  }
+  return picks;
+}
+
+function openRerollModal(kind, targetId, idx, fromBoard = false) {
+  const isCity = kind === 'c';
+  const obj = isCity ? CITIES.find(x => x.id === targetId) : ROADS.find(x => x.id === targetId);
+  if (!obj) return;
+  const cell = isCity ? getEffectiveCityCell(obj, idx) : getEffectiveRoadStep(obj, idx);
+  if (cell.isDone) return;
+  const baseLevel = isCity ? obj.perCell : obj.base;
+  const curEx = getEx(cell.ex);
+  const cost = getRerollCost();
+  const alts = getSmartAlternatives(cell.ex, baseLevel);
+  const altRows = alts.map(a => {
+    const ax = getEx(a.ex);
+    const col = CAT_COLORS[ax.cat] || '#d4af37';
+    const eff = applyCellModifiers(a.ex, a.val, false);
+    return `<div class="reroll-opt" style="border-left-color:${col}" onclick="applyReroll('${kind}','${targetId}',${idx},'${a.ex}',${a.val},${fromBoard})">
+      <div>
+        <div style="font-weight:700;font-size:13px;">${ax.icon} ${esc(ax.name)}</div>
+        <div class="muted" style="font-size:10.5px;">${esc(ax.tip)}</div>
+      </div>
+      <div class="step-val">${fmtAmt(a.ex, eff)}</div>
+    </div>`;
+  }).join('');
+
+  const allOpts = Object.keys(EXERCISES)
+    .filter(id => id !== cell.ex)
+    .map(id => {
+      const e = EXERCISES[id];
+      const v = scaleReps(id, baseLevel);
+      return `<option value="${id}" data-val="${v}">${e.icon} ${e.name} (${fmtAmt(id, applyCellModifiers(id, v, false))})</option>`;
+    }).join('');
+
+  const backCall = fromBoard ? 'closeModal()' : (isCity ? `openCity('${targetId}')` : `openRoad('${targetId}')`);
+  openModal(`
+    <div class="modal-head"><h3>🔄 Замена клетки #${idx + 1}</h3><button class="close-btn" onclick="${backCall}">×</button></div>
+    <p class="muted" style="margin-top:0;">
+      Сейчас: <b style="color:var(--text)">${curEx.icon} ${esc(curEx.name)} (${fmtAmt(cell.ex, cell.val)})</b><br>
+      Цена замены: <b style="color:${cost === 0 ? 'var(--emerald)' : 'var(--gold)'}">${cost === 0 ? 'Бесплатно (1/1 сегодня)' : `🪙 ${cost} крон`}</b>
+    </p>
+    <div class="muted" style="font-weight:700;margin-bottom:5px;">Подобранные варианты:</div>
+    ${altRows}
+    <label>Или выбери любое упражнение вручную:</label>
+    <div class="row">
+      <select id="rerollCustomSel">${allOpts}</select>
+      <button class="btn btn-sm" style="flex:0 0 auto;" onclick="const s=document.getElementById('rerollCustomSel');const o=s.options[s.selectedIndex];applyReroll('${kind}','${targetId}',${idx},s.value,parseInt(o.dataset.val,10),${fromBoard})">Выбрать</button>
+    </div>
+    <button class="btn btn-secondary btn-full btn-sm" style="margin-top:10px;" onclick="${backCall}">Назад</button>
+  `);
+}
+
+function applyReroll(kind, targetId, idx, newExId, newBaseVal, fromBoard = false) {
+  const cost = getRerollCost();
+  if (cost > 0 && state.crowns < cost) {
+    haptic('error'); showToast(`Не хватает крон (нужно ${cost} 🪙)`); return;
+  }
+  if (cost > 0) state.crowns -= cost;
+  state.rerollsUsedToday = (state.rerollsUsedToday || 0) + 1;
+  if (!state.map.overrides) state.map.overrides = {};
+  if (!state.map.partial) state.map.partial = {};
+  const key = cellKeyOf(kind, targetId, idx);
+  state.map.overrides[key] = { ex: newExId, val: newBaseVal };
+  delete state.map.partial[key];
+  const nx = getEx(newExId);
+  addLog(`🔄 Замена кл. #${idx + 1} → ${nx.icon} ${nx.name}${cost ? ` (-${cost} кр.)` : ' (беспл.)'}`);
+  haptic('medium');
+  showToast(`🔄 Заменено на ${nx.icon} ${nx.name}`);
   saveState(); renderAll();
+  if (fromBoard) closeModal();
+  else if (kind === 'c') openCity(targetId);
+  else openRoad(targetId);
+}
+
+// ==================== STATIC HOLD TIMER (PLANK / WALL SIT) ====================
+let stTimer = null;
+let stState = null;
+
+function playTone(freq = 660, dur = 0.08, vol = 0.16) {
+  if (!state.timerSound) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + dur);
+  } catch (e) {}
+}
+
+function stopStaticTimer() {
+  if (stTimer) { clearInterval(stTimer); stTimer = null; }
+  stState = null;
+}
+
+function openStaticTimer(kind, targetId, idx, sec, exId, fromBoard = false) {
+  stopStaticTimer();
+  const ex = getEx(exId);
+  stState = {
+    kind, targetId, idx, exId, fromBoard,
+    phase: 'prep', // 'prep' | 'hold'
+    totalHold: Math.max(5, Math.round(sec)),
+    rem: 3,
+    endAt: Date.now() + 3000,
+    paused: false,
+    lastInt: 3
+  };
+  openModal(`
+    <div class="modal-head"><h3>${ex.icon} ${esc(ex.name)}</h3><button class="close-btn" onclick="cancelStaticTimer()">×</button></div>
+    <div class="static-timer-wrap">
+      <div class="muted" style="font-size:12px;">${esc(ex.tip)}</div>
+      <div class="static-ring">
+        <svg width="170" height="170" viewBox="0 0 170 170">
+          <circle cx="85" cy="85" r="74" fill="none" stroke="#222733" stroke-width="10"/>
+          <circle id="stCircle" cx="85" cy="85" r="74" fill="none" stroke="#d4af37" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="465" stroke-dashoffset="0"
+            transform="rotate(-90 85 85)"/>
+        </svg>
+        <div class="static-ring-center">
+          <div class="static-phase-lbl" id="stPhaseLbl" style="color:var(--gold)">Приготовься</div>
+          <div class="static-big-num" id="stBigNum" style="color:var(--gold)">3</div>
+        </div>
+      </div>
+      <div class="row" style="width:100%;max-width:300px;">
+        <button class="btn btn-secondary btn-sm" onclick="shiftStaticTimer(-10)">-10с</button>
+        <button class="btn btn-sm" style="flex:2" id="stPauseBtn" onclick="toggleStaticPause()">⏸ Пауза</button>
+        <button class="btn btn-secondary btn-sm" onclick="shiftStaticTimer(10)">+10с</button>
+      </div>
+      <button class="btn btn-danger btn-full btn-sm" style="margin-top:10px;max-width:300px;" onclick="cancelStaticTimer()">Отмена</button>
+    </div>
+  `);
+  playTone(580, 0.09);
+  haptic('light');
+  stTimer = setInterval(tickStaticTimer, 100);
+  renderStaticTimerUI();
+}
+
+function renderStaticTimerUI() {
+  if (!stState) return;
+  const circ = document.getElementById('stCircle');
+  const lbl = document.getElementById('stPhaseLbl');
+  const num = document.getElementById('stBigNum');
+  const btn = document.getElementById('stPauseBtn');
+  if (!circ || !lbl || !num) return;
+  const C = 465;
+  if (stState.phase === 'prep') {
+    const ratio = Math.max(0, Math.min(1, stState.rem / 3));
+    circ.setAttribute('stroke', '#d4af37');
+    circ.setAttribute('stroke-dashoffset', (C * (1 - ratio)).toFixed(1));
+    lbl.textContent = 'Приготовься';
+    lbl.style.color = 'var(--gold)';
+    num.textContent = String(Math.max(1, Math.ceil(stState.rem)));
+    num.style.color = 'var(--gold)';
+  } else {
+    const ratio = Math.max(0, Math.min(1, stState.rem / stState.totalHold));
+    circ.setAttribute('stroke', '#38a169');
+    circ.setAttribute('stroke-dashoffset', (C * (1 - ratio)).toFixed(1));
+    lbl.textContent = stState.paused ? 'Пауза' : 'Держи!';
+    lbl.style.color = stState.paused ? 'var(--gold)' : '#68d391';
+    num.textContent = fmtMMSS(stState.rem);
+    num.style.color = '#eceff4';
+  }
+  if (btn) btn.textContent = stState.paused ? '▶ Дальше' : '⏸ Пауза';
+}
+
+function tickStaticTimer() {
+  if (!stState || stState.paused) return;
+  stState.rem = (stState.endAt - Date.now()) / 1000;
+  const curInt = Math.ceil(stState.rem);
+  if (stState.phase === 'prep') {
+    if (stState.rem <= 0) {
+      stState.phase = 'hold';
+      stState.rem = stState.totalHold;
+      stState.endAt = Date.now() + stState.totalHold * 1000;
+      stState.lastInt = stState.totalHold;
+      playTone(920, 0.16, 0.22);
+      haptic('heavy');
+    } else if (curInt < stState.lastInt && curInt >= 1) {
+      stState.lastInt = curInt;
+      playTone(580, 0.08);
+      haptic('light');
+    }
+  } else {
+    if (curInt < stState.lastInt && curInt <= 3 && curInt >= 1) {
+      stState.lastInt = curInt;
+      playTone(720, 0.07);
+    }
+    if (stState.rem <= 0) {
+      const done = Object.assign({}, stState);
+      stopStaticTimer();
+      playBeep();
+      haptic('success');
+      if (navigator.vibrate) try { navigator.vibrate([200, 90, 200, 90, 320]); } catch (e) {}
+      if (done.kind === 'c') {
+        const arr = state.map.cells[done.targetId] || [];
+        if (!arr[done.idx]) toggleCell(done.targetId, done.idx, !done.fromBoard);
+        if (done.fromBoard) closeModal();
+        showToast(`✅ ${getEx(done.exId).name} выполнена! (${done.totalHold}с)`);
+      } else if (done.kind === 'r') {
+        const arr = (state.map.roads && state.map.roads[done.targetId]) || [];
+        if (!arr[done.idx]) toggleRoadStep(done.targetId, done.idx, !done.fromBoard);
+        if (done.fromBoard) closeModal();
+        showToast(`✅ ${getEx(done.exId).name} выполнена! (${done.totalHold}с)`);
+      } else if (done.kind === 'form') {
+        closeModal();
+        logExercise(done.totalHold, done.exId);
+      }
+      return;
+    }
+  }
+  renderStaticTimerUI();
+}
+
+function toggleStaticPause() {
+  if (!stState) return;
+  stState.paused = !stState.paused;
+  if (!stState.paused) stState.endAt = Date.now() + stState.rem * 1000;
+  haptic('select');
+  renderStaticTimerUI();
+}
+
+function shiftStaticTimer(delta) {
+  if (!stState || stState.phase === 'prep') return;
+  stState.rem = Math.max(5, stState.rem + delta);
+  stState.totalHold = Math.max(stState.totalHold, Math.ceil(stState.rem));
+  if (!stState.paused) stState.endAt = Date.now() + stState.rem * 1000;
+  haptic('select');
+  renderStaticTimerUI();
+}
+
+function cancelStaticTimer() {
+  const prev = stState ? Object.assign({}, stState) : null;
+  stopStaticTimer();
+  haptic('light');
+  if (prev && !prev.fromBoard && prev.kind === 'c') openCity(prev.targetId);
+  else if (prev && !prev.fromBoard && prev.kind === 'r') openRoad(prev.targetId);
+  else closeModal();
 }
 
 // ==================== RANDOM CONTRACT OF THE DAY ====================
@@ -1605,19 +2577,16 @@ function renderQuests() {
     ? 'Сегодня: <b>Смена</b>'
     : 'Сегодня: <b>Выходной</b>';
 
-  // Macros
+  // Protein
   const pPct = Math.min(100, Math.round((state.proteinToday / (state.proteinGoal || 1)) * 100));
-  const wPct = Math.min(100, Math.round((state.waterToday / (state.waterGoal || 1)) * 100));
   const pRem = Math.max(0, state.proteinGoal - state.proteinToday);
   document.getElementById('protCur').textContent = state.proteinToday;
   document.getElementById('protGoal').textContent = state.proteinGoal;
   document.getElementById('protLeft').textContent = pRem > 0 ? `(ост. ${pRem} г)` : '✓';
   document.getElementById('protFill').style.width = pPct + '%';
-  document.getElementById('waterCur').textContent = state.waterToday;
-  document.getElementById('waterGoal').textContent = state.waterGoal;
-  document.getElementById('waterFill').style.width = wPct + '%';
-  document.getElementById('macroStatusTxt').textContent = `${pPct}% / ${wPct}%`;
+  document.getElementById('macroStatusTxt').textContent = `${pPct}%`;
 
+  renderActiveGoalCard();
   renderContract();
 
   const renderItem = q => {
@@ -1651,7 +2620,6 @@ function toggleQuest(id) {
   if (!q.done) {
     q.done = true;
     if (q.id === 'd3') state.proteinRewarded = true;
-    if (q.id === 'd5') state.waterRewarded = true;
     haptic('medium');
     grantRewards(q.branch, q.xp, q.cr, `✓ ${q.title}`, { kind: 'quest', qid: q.id });
     showToast(`+${Math.round(q.xp * getMult())} XP · +${q.cr} 🪙`);
@@ -1728,19 +2696,115 @@ function addQuickXp(amount) {
 }
 
 // ==================== MAP (REAL PARCHMENT + SCHEME) ====================
-function setMapZoom(z) {
-  mapZoom = z;
-  document.getElementById('mapStage').style.width = (z * 100) + '%';
-  document.getElementById('zBtn1').className = 'btn btn-xs ' + (z === 1 ? '' : 'btn-secondary');
-  document.getElementById('zBtn16').className = 'btn btn-xs ' + (z === 1.6 ? '' : 'btn-secondary');
-  document.getElementById('zBtn23').className = 'btn btn-xs ' + (z === 2.3 ? '' : 'btn-secondary');
-  haptic('select');
+function updateZoomButtons() {
+  const b1 = document.getElementById('zBtn1');
+  const b16 = document.getElementById('zBtn16');
+  const b23 = document.getElementById('zBtn23');
+  if (!b1) return;
+  b1.className = 'btn btn-xs ' + (mapZoom < 1.3 ? '' : 'btn-secondary');
+  b16.className = 'btn btn-xs ' + (mapZoom >= 1.3 && mapZoom < 1.95 ? '' : 'btn-secondary');
+  b23.className = 'btn btn-xs ' + (mapZoom >= 1.95 ? '' : 'btn-secondary');
+}
+function setMapZoom(z, silent = false) {
+  const vp = document.getElementById('mapViewport');
+  const st = document.getElementById('mapStage');
+  const oldZ = mapZoom;
+  mapZoom = Math.max(1, Math.min(2.8, +z.toFixed(2)));
+  if (vp && st && vp.clientWidth > 0 && oldZ > 0) {
+    const cx = (vp.scrollLeft + vp.clientWidth / 2) / oldZ;
+    const cy = (vp.scrollTop + vp.clientHeight / 2) / oldZ;
+    st.style.width = (mapZoom * 100) + '%';
+    vp.scrollLeft = Math.max(0, cx * mapZoom - vp.clientWidth / 2);
+    vp.scrollTop = Math.max(0, cy * mapZoom - vp.clientHeight / 2);
+  } else if (st) {
+    st.style.width = (mapZoom * 100) + '%';
+  }
+  updateZoomButtons();
+  if (!silent) haptic('select');
+}
+function focusActiveOnMap(bumpZoom = false) {
+  const vp = document.getElementById('mapViewport');
+  const st = document.getElementById('mapStage');
+  const t = getActiveTarget();
+  if (!vp || !st || !t) return;
+  if (bumpZoom && mapZoom < 1.55) {
+    mapZoom = 1.65;
+    st.style.transition = 'none';
+    st.style.width = (mapZoom * 100) + '%';
+    updateZoomButtons();
+    requestAnimationFrame(() => { st.style.transition = 'width 0.2s ease'; });
+  }
+  const w = st.offsetWidth || (vp.clientWidth * mapZoom);
+  const h = w * 0.75;
+  const px = (t.x / 1000) * w;
+  const py = (t.y / 750) * h;
+  vp.scrollTo({
+    left: Math.max(0, px - vp.clientWidth / 2),
+    top: Math.max(0, py - vp.clientHeight / 2),
+    behavior: 'smooth'
+  });
+  if (bumpZoom) haptic('select');
+}
+let pinchInit = null;
+function initMapPinch() {
+  const vp = document.getElementById('mapViewport');
+  const st = document.getElementById('mapStage');
+  if (!vp || !st || vp.dataset.pinchReady) return;
+  vp.dataset.pinchReady = '1';
+  const dist2 = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+  vp.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      const rect = vp.getBoundingClientRect();
+      const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+      pinchInit = {
+        d: dist2(e.touches) || 1,
+        z: mapZoom,
+        cx: (vp.scrollLeft + mx) / mapZoom,
+        cy: (vp.scrollTop + my) / mapZoom
+      };
+      st.style.transition = 'none';
+    }
+  }, { passive: true });
+  vp.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinchInit) {
+      e.preventDefault();
+      const scale = dist2(e.touches) / pinchInit.d;
+      mapZoom = Math.max(1, Math.min(2.8, pinchInit.z * scale));
+      st.style.width = (mapZoom * 100) + '%';
+      const rect = vp.getBoundingClientRect();
+      const mx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+      const my = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+      vp.scrollLeft = Math.max(0, pinchInit.cx * mapZoom - mx);
+      vp.scrollTop = Math.max(0, pinchInit.cy * mapZoom - my);
+      updateZoomButtons();
+    }
+  }, { passive: false });
+  const endPinch = () => {
+    if (pinchInit) {
+      pinchInit = null;
+      mapZoom = +mapZoom.toFixed(2);
+      st.style.transition = 'width 0.2s ease';
+    }
+  };
+  vp.addEventListener('touchend', endPinch, { passive: true });
+  vp.addEventListener('touchcancel', endPinch, { passive: true });
 }
 function toggleMapStyle() {
   state.mapStyle = state.mapStyle === 'parchment' ? 'scheme' : 'parchment';
   haptic('select'); saveState(); renderMap();
 }
-function toggleFreeMode(val) { state.freeMode = val; haptic('select'); saveState(); renderMap(); }
+function toggleFreeMode(val) { state.freeMode = val; haptic('select'); saveState(); renderAll(); }
+function toggleEasyMode(val) {
+  state.easyMode = val;
+  haptic('select'); saveState(); renderAll();
+  showToast(val ? '🌙 Лёгкий день включён (×0.75 к клеткам)' : '⚔️ Обычная сложность (100%)');
+}
+function toggleFormToMap(val) {
+  state.formToMap = val;
+  haptic('select'); saveState(); renderForm();
+  showToast(val ? '🗺️ Подходы из «Формы» идут в активную цель' : 'Подходы из «Формы» идут только в общую стату');
+}
 function toggleRaidMode(val) {
   state.hardcoreRaids = val;
   if (val && !state.map.lastMapActivity) state.map.lastMapActivity = todayStr();
@@ -1754,14 +2818,20 @@ function getNodePos(ref) {
 }
 
 function renderMap() {
+  initMapPinch();
   updateRaidDot();
   document.getElementById('freeModeToggle').checked = !!state.freeMode;
+  const em = document.getElementById('easyModeToggle');
+  if (em) em.checked = !!state.easyMode;
   document.getElementById('raidModeToggle').checked = !!state.hardcoreRaids;
   document.getElementById('mapStyleBtn').textContent = state.mapStyle === 'parchment' ? '🌑 Схема' : '📜 Пергамент';
 
-  const totalCells = CITIES.reduce((s, c) => s + c.cells, 0);
-  const doneCells = CITIES.reduce((s, c) => s + countCityFilled(state, c), 0);
-  document.getElementById('mapCellsVal').textContent = `${doneCells}/${totalCells}`;
+  const totalCityCells = CITIES.reduce((s, c) => s + c.cells, 0);
+  const doneCityCells = CITIES.reduce((s, c) => s + countCityFilled(state, c), 0);
+  const totalRoadCells = ROADS.reduce((s, r) => s + r.count, 0);
+  const doneRoadCells = ROADS.reduce((s, r) => s + countRoadFilled(state, r), 0);
+  document.getElementById('mapCellsVal').textContent = `${doneCityCells + doneRoadCells}/${totalCityCells + totalRoadCells}`;
+  document.getElementById('mapRoadsVal').textContent = `${countClearedRoads(state)}/${ROADS.length}`;
   document.getElementById('mapCitiesVal').textContent = `${countCapturedCities(state)}/${CITIES.length}`;
   document.getElementById('mapBossesVal').textContent = `${state.map.bosses.length}/${BOSSES.length}`;
 
@@ -1772,6 +2842,7 @@ function renderMap() {
         <button class="btn btn-xs btn-secondary" onclick="useElixir('cat')">🐱 Отбить</button>
       </div>` : '';
 
+  const act = getActiveTarget();
   const isParch = state.mapStyle !== 'scheme';
   let svg = '';
   if (isParch) {
@@ -1783,27 +2854,89 @@ function renderMap() {
             fill="#1c2129" stroke="#3b4252" stroke-width="3"/>
       <path d="M55,295 L155,270 L190,330 L170,395 L90,410 L48,355 Z"
             fill="#1c2129" stroke="#3b4252" stroke-width="3"/>`;
-    for (const [a, b] of ROADS) {
-      const pa = getNodePos(a), pb = getNodePos(b);
-      const active = state.freeMode || isReqMet(a) || isReqMet(b);
-      svg += `<line x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}"
-        stroke="${active ? '#d4af37' : '#3a4150'}" stroke-width="${active ? 3.5 : 2}"
-        stroke-dasharray="${active ? 'none' : '7 5'}" opacity="${active ? 0.8 : 0.45}"/>`;
-    }
   }
 
-  // City interactive shields/pills placed neatly over grid centers
+  // Interactive roads with clickable stepping-stone cells
+  for (const r of ROADS) {
+    const pa = getNodePos(r.a), pb = getNodePos(r.b);
+    const dx = pb.x - pa.x, dy = pb.y - pa.y;
+    const dist = Math.hypot(dx, dy) || 1;
+    const ux = dx / dist, uy = dy / dist;
+    let padA = r.a.startsWith('c:') ? 44 : 29;
+    let padB = r.b.startsWith('c:') ? 44 : 29;
+    if (padA + padB > dist - 22) {
+      const k = Math.max(0.35, (dist - 22) / (padA + padB));
+      padA *= k; padB *= k;
+    }
+    const sx = pa.x + ux * padA, sy = pa.y + uy * padA;
+    const ex = pb.x - ux * padB, ey = pb.y - uy * padB;
+
+    const arr = (state.map.roads && state.map.roads[r.id]) || [];
+    const filled = arr.filter(Boolean).length;
+    const done = filled >= r.count;
+    const open = isRoadOpen(r);
+    const isActRoad = act && act.kind === 'r' && act.id === r.id;
+    const lineColor = done ? '#38a169' : (open ? '#d4af37' : '#4a5568');
+
+    svg += `<g style="cursor:pointer" onclick="openRoad('${r.id}')">`;
+    svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="transparent" stroke-width="24"/>`;
+    if (isActRoad) {
+      svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="#f3d673" stroke-width="9" stroke-linecap="round" class="active-target-ring"/>`;
+    }
+    if (!isParch || open || done) {
+      if (isParch) {
+        svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="rgba(10,12,16,0.72)" stroke-width="5.5" stroke-linecap="round"/>`;
+      }
+      svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"
+        stroke="${lineColor}" stroke-width="${done ? 3.4 : (open ? 2.8 : 1.8)}"
+        stroke-dasharray="${done ? 'none' : '6 5'}" opacity="${done ? 0.95 : (open ? 0.9 : 0.45)}"/>`;
+    } else {
+      svg += `<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}"
+        stroke="rgba(18,21,28,0.45)" stroke-width="2" stroke-dasharray="4 6"/>`;
+    }
+
+    for (let i = 0; i < r.count; i++) {
+      const t = r.count === 1 ? 0.5 : (i + 0.5) / r.count;
+      const cx = sx + (ex - sx) * t;
+      const cy = sy + (ey - sy) * t;
+      const step = getEffectiveRoadStep(r, i);
+      const stepDone = step.isDone;
+      const catColor = CAT_COLORS[getEx(step.ex).cat] || '#d4af37';
+      const fill = stepDone
+        ? (done ? '#38a169' : '#d4af37')
+        : (open ? 'rgba(16,19,26,0.92)' : 'rgba(20,23,30,0.62)');
+      const stroke = stepDone
+        ? (done ? '#86efac' : '#fef08a')
+        : (open ? catColor : '#525b6e');
+      const rad = open || done ? 6.2 : 4.5;
+      svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${fill}" stroke="${stroke}" stroke-width="${open || stepDone ? 2 : 1.3}"/>`;
+      if (stepDone) {
+        svg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2" fill="#0d0f12"/>`;
+      }
+    }
+
+    if ((filled > 0 && !done) || isActRoad) {
+      const mx = (sx + ex) / 2, my = (sy + ey) / 2 - 13;
+      svg += `<rect x="${mx - 19}" y="${my - 8}" width="38" height="15" rx="6" fill="rgba(13,15,18,0.94)" stroke="${isActRoad ? '#f3d673' : '#d4af37'}" stroke-width="1.3"/>`;
+      svg += `<text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fef3c7">${isActRoad ? '🎯' : ''}${filled}/${r.count}</text>`;
+    }
+    svg += `</g>`;
+  }
+
+  // City interactive shields/pills
   for (const c of CITIES) {
     const filled = countCityFilled(state, c);
     const raid = !!(state.map.raids && state.map.raids[c.id]);
     const done = filled >= c.cells && !raid;
-    const open = isUnlocked(c);
+    const open = isUnlocked(c, 'c');
+    const isActCity = act && act.kind === 'c' && act.id === c.id;
     const stroke = raid ? '#ff4d4f' : (done ? '#38a169' : (open ? '#d4af37' : '#525b6e'));
-    const bg = raid ? 'rgba(110,18,18,0.92)' : (done ? 'rgba(22,68,42,0.92)' : (open ? 'rgba(20,22,28,0.88)' : 'rgba(20,22,28,0.68)'));
+    const bg = raid ? 'rgba(110,18,18,0.92)' : (done ? 'rgba(22,68,42,0.92)' : (open ? 'rgba(20,22,28,0.9)' : 'rgba(20,22,28,0.68)'));
     const ico = raid ? '🔥' : (done ? '🚩' : (open ? '🏰' : '🔒'));
     const w = 78, h = 34;
     const pct = Math.min(1, filled / c.cells);
     svg += `<g style="cursor:pointer" onclick="openCity('${c.id}')">
+      ${isActCity ? `<rect x="${c.x - w/2 - 5}" y="${c.y - h/2 - 5}" width="${w + 10}" height="${h + 10}" rx="12" fill="none" stroke="#f3d673" class="active-target-ring"/>` : ''}
       <rect x="${c.x - w/2}" y="${c.y - h/2}" width="${w}" height="${h}" rx="9"
         fill="${bg}" stroke="${stroke}" stroke-width="${open || done || raid ? 2.8 : 1.8}" class="${raid ? 'raid-ring' : ''}"/>
       ${pct > 0 && !done ? `<rect x="${c.x - w/2 + 3}" y="${c.y + h/2 - 6}" width="${(w - 6) * pct}" height="3.5" rx="2" fill="${raid ? '#ff6b6b' : '#d4af37'}"/>` : ''}
@@ -1812,17 +2945,17 @@ function renderMap() {
     </g>`;
   }
 
-  // Boss interactive diamonds
+  // Boss interactive diamonds (single continuous push-up set)
   for (const b of BOSSES) {
     const done = state.map.bosses.includes(b.id);
-    const open = isUnlocked(b);
+    const open = isUnlocked(b, 'b');
     const stroke = done ? '#38a169' : (open ? '#ff5c5c' : '#525b6e');
     const bg = done ? 'rgba(22,68,42,0.93)' : (open ? 'rgba(92,20,20,0.92)' : 'rgba(22,24,30,0.72)');
     const r = 24;
     svg += `<g style="cursor:pointer" onclick="openBoss('${b.id}')">
       <polygon points="${b.x},${b.y-r} ${b.x+r+4},${b.y} ${b.x},${b.y+r} ${b.x-r-4},${b.y}"
         fill="${bg}" stroke="${stroke}" stroke-width="${open || done ? 2.8 : 1.8}"/>
-      <text x="${b.x}" y="${b.y - 1}" text-anchor="middle" font-size="13">${done ? '⚔️' : '💀'}</text>
+      <text x="${b.x}" y="${b.y - 1}" text-anchor="middle" font-size="13">${done ? '⚔️' : (open ? '💀' : '🔒')}</text>
       <text x="${b.x}" y="${b.y + 13}" text-anchor="middle" font-size="10.5" font-weight="900" fill="${done ? '#86efac' : (open ? '#fecaca' : '#9ca3af')}">${b.reps}</text>
     </g>`;
   }
@@ -1830,80 +2963,354 @@ function renderMap() {
   document.getElementById('continentSvg').innerHTML = svg;
 }
 
+function quickRestFromModal(sec = 60) {
+  startTimer(sec);
+  showToast(`⏱ Таймер отдыха запущен: ${sec} сек`);
+}
+
+function renderIncomingRoadsHint(ref) {
+  const roads = getNodeRoads(ref);
+  if (!roads.length) return '';
+  const btns = roads.map(r => {
+    const other = r.a === ref ? r.b : r.a;
+    const filled = countRoadFilled(state, r);
+    const done = filled >= r.count;
+    const open = isRoadOpen(r);
+    const t = ROAD_TERRAINS[r.terrain] || ROAD_TERRAINS.tract;
+    const status = done ? '✅' : (open ? `${filled}/${r.count}` : '🔒');
+    return `<button class="btn btn-secondary btn-sm road-link-btn" onclick="openRoad('${r.id}')">
+      <span>${t.ico} ${esc(getNodeLabel(other))} ↔ ${esc(getNodeLabel(ref))}</span>
+      <b style="color:${done ? 'var(--emerald)' : (open ? 'var(--gold)' : 'var(--muted)')}">${status}</b>
+    </button>`;
+  }).join('');
+  return `<div style="margin:8px 0 10px;">
+    <div class="muted" style="margin-bottom:5px;font-weight:700;">Ведущие тропы:</div>
+    ${btns}
+  </div>`;
+}
+
+function openRoad(roadId) {
+  const r = ROADS.find(x => x.id === roadId);
+  if (!r) return;
+  if (!state.map.roads) state.map.roads = {};
+  if (!state.map.roads[roadId] || state.map.roads[roadId].length !== r.count) {
+    state.map.roads[roadId] = Array(r.count).fill(false);
+  }
+  const arr = state.map.roads[roadId];
+  const filled = arr.filter(Boolean).length;
+  const done = filled >= r.count;
+  const open = isRoadOpen(r);
+  const t = ROAD_TERRAINS[r.terrain] || ROAD_TERRAINS.tract;
+  const nameA = getNodeLabel(r.a), nameB = getNodeLabel(r.b);
+  const nextIdx = arr.findIndex(v => !v);
+  const act = getActiveTarget();
+  const isPinned = act && act.kind === 'r' && act.id === roadId;
+  const clearCr = mapCrowns(18);
+  haptic('light');
+
+  const rows = [];
+  for (let i = 0; i < r.count; i++) {
+    const st = getEffectiveRoadStep(r, i);
+    const ex = getEx(st.ex);
+    const col = CAT_COLORS[ex.cat] || '#d4af37';
+    const isDone = st.isDone;
+    const isStatic = ex.unit === 'сек';
+    const rem = Math.max(1, st.val - st.partial);
+    const valTxt = (!isDone && st.val !== st.rawVal)
+      ? `<span class="strike-dim">${fmtAmt(st.ex, st.rawVal, true)}</span>${fmtAmt(st.ex, st.val)}`
+      : fmtAmt(st.ex, st.val);
+    rows.push(`<div class="step-row ${isDone ? 'done' : ''}" style="border-left-color:${isDone ? 'var(--emerald)' : col};${!open ? 'opacity:0.45;pointer-events:none;' : ''}" onclick="toggleRoadStep('${roadId}',${i},true)">
+      <div class="step-check">${isDone ? '✓' : ''}</div>
+      <div class="step-info">
+        <div class="step-title">${i + 1}. ${ex.icon} ${esc(ex.name)}</div>
+        <div class="step-sub">${st.partial > 0 ? `Зачтено ${fmtAmt(st.ex, st.partial)} · ост. ${fmtAmt(st.ex, rem)}` : esc(ex.tip)}</div>
+      </div>
+      <div class="step-actions">
+        ${open && !isDone && isStatic ? `<button class="mini-ico-btn play" title="Таймер" onclick="event.stopPropagation();openStaticTimer('r','${roadId}',${i},${rem},'${st.ex}',false)">▶</button>` : ''}
+        ${open && !isDone ? `<button class="mini-ico-btn" title="Заменить" onclick="event.stopPropagation();openRerollModal('r','${roadId}',${i},false)">🔄</button>` : ''}
+        <div class="step-val">${valTxt}</div>
+      </div>
+    </div>`);
+  }
+
+  const jumpBtns = [r.a, r.b].map(ref => {
+    const [k, nid] = ref.split(':');
+    const fn = k === 'c' ? `openCity('${nid}')` : `openBoss('${nid}')`;
+    return `<button class="btn btn-secondary btn-xs" onclick="${fn}">${k === 'c' ? '🏰' : '💀'} ${esc(getNodeLabel(ref))}</button>`;
+  }).join('');
+
+  const nextStep = nextIdx !== -1 ? getEffectiveRoadStep(r, nextIdx) : null;
+  const nextIsStatic = nextStep && getEx(nextStep.ex).unit === 'сек';
+  const nextRem = nextStep ? Math.max(1, nextStep.val - nextStep.partial) : 0;
+
+  openModal(`
+    <div class="modal-head">
+      <h3>${t.ico} ${t.name}: ${esc(nameA)} ↔ ${esc(nameB)}</h3>
+      <div style="display:flex;align-items:center;gap:4px;">
+        ${open && !done ? `<button class="btn btn-xs ${isPinned ? '' : 'btn-secondary'}" onclick="setActiveTarget('r','${roadId}');openRoad('${roadId}')">${isPinned ? '📌 Цель' : 'В цель'}</button>` : ''}
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:0;">
+      Путь: <b style="color:var(--gold)">${filled} / ${r.count}</b> · Бонус: <b style="color:var(--gold)">+25 XP · +${clearCr} 🪙</b>
+      ${state.easyMode ? ' · <span style="color:#fbd38d">🌙×0.75</span>' : ''}
+      ${state.owlActive ? ' · <span style="color:#d6bcfa">🦉−25%</span>' : ''}
+    </p>
+    ${!open ? `<p style="color:var(--danger);font-size:12px;">🔒 Тропа закрыта. Сначала захвати/пройди <b>${esc(nameA)}</b> или <b>${esc(nameB)}</b> (либо включи «Свободный режим»).</p>` : ''}
+    ${rows.join('')}
+    ${open && nextStep ? `
+      <div style="display:flex;gap:5px;margin-top:10px;">
+        <button class="btn btn-sm" style="flex:1" onclick="fillNextRoadStep('${roadId}')">✓ Шаг ${nextIdx + 1}: ${getEx(nextStep.ex).icon} ${fmtAmt(nextStep.ex, nextRem)}</button>
+        ${nextIsStatic ? `<button class="btn btn-sm btn-emerald" onclick="openStaticTimer('r','${roadId}',${nextIdx},${nextRem},'${nextStep.ex}',false)">▶ ${nextRem}с</button>` : ''}
+        <button class="btn btn-sm btn-secondary" onclick="quickRestFromModal(60)">⏱ 60с</button>
+      </div>` : ''}
+    ${done ? `<div style="text-align:center;color:var(--emerald);font-weight:700;padding:8px;">🚩 Тропа пройдена! Путь открыт.</div>` : ''}
+    <div class="row" style="margin-top:8px;">${jumpBtns}</div>
+  `);
+}
+
+function toggleRoadStep(roadId, idx, reopen = true) {
+  const r = ROADS.find(x => x.id === roadId);
+  if (!r || !isRoadOpen(r)) return;
+  if (!state.map.roads) state.map.roads = {};
+  if (!state.map.roads[roadId] || state.map.roads[roadId].length !== r.count) {
+    state.map.roads[roadId] = Array(r.count).fill(false);
+  }
+  const arr = state.map.roads[roadId];
+  const st = getEffectiveRoadStep(r, idx);
+  const ex = getEx(st.ex);
+  const was = !!arr[idx];
+  const rem = Math.max(0, st.val - st.partial);
+  arr[idx] = !was;
+  if (!was) {
+    if (state.map.partial) delete state.map.partial[st.key];
+    const usedOwl = consumeOwlIfActive();
+    applyExerciseVolume(st.ex, rem > 0 ? rem : st.val);
+    state.map.lastMapActivity = todayStr();
+    const rew = calcExReward(st.ex, rem > 0 ? rem : st.val, 1.0);
+    const cr = mapCrowns(rew.cr);
+    haptic('medium');
+    grantRewards('str', rew.xp, cr, `🛤️ ${getNodeLabel(r.a)}→${getNodeLabel(r.b)} (${ex.icon} ${fmtAmt(st.ex, st.val)})`, {
+      kind: 'road', roadId, idx, ex: st.ex, val: rem > 0 ? rem : st.val
+    });
+    if (usedOwl) showToast(`🦉 «Неясыть» срезала цену клетки на 25%!`);
+    if (arr.filter(Boolean).length === r.count) {
+      const clearCr = mapCrowns(18);
+      grantRewards('str', 25, clearCr, `🚩 Тропа пройдена: ${getNodeLabel(r.a)} ↔ ${getNodeLabel(r.b)}`);
+      showToast(`🚩 Тропа пройдена! Узел открыт (+25 XP, +${clearCr} 🪙)`);
+      haptic('success');
+    }
+  } else {
+    applyExerciseVolume(st.ex, -st.val);
+    haptic('light');
+  }
+  saveState(); renderAll();
+  if (reopen) openRoad(roadId);
+}
+
+function fillNextRoadStep(roadId) {
+  const idx = (state.map.roads[roadId] || []).findIndex(v => !v);
+  if (idx !== -1) toggleRoadStep(roadId, idx, true);
+}
+
+function setCityView(view, cityId) {
+  state.cityView = view;
+  haptic('select');
+  saveState();
+  openCity(cityId);
+}
+
 function openCity(id) {
   const c = CITIES.find(x => x.id === id);
-  const open = isUnlocked(c);
+  const open = isUnlocked(c, 'c');
   if (!state.map.cells[id] || state.map.cells[id].length !== c.cells) {
     state.map.cells[id] = Array(c.cells).fill(false);
   }
   const arr = state.map.cells[id];
   const filled = arr.filter(Boolean).length;
   const raid = state.map.raids && state.map.raids[id];
+  const done = filled >= c.cells && !raid;
+  const plan = getCityPlan(c);
+  const nextIdx = arr.findIndex(v => !v);
+  const isList = state.cityView === 'list';
+  const act = getActiveTarget();
+  const isPinned = act && act.kind === 'c' && act.id === id;
+  const capCr = mapCrowns(40);
   haptic('light');
 
-  const grid = arr.map((v, i) => `<div class="siege-cell ${v ? 'filled' : ''}" onclick="toggleCell('${id}',${i})">${v ? '✓' : i+1}</div>`).join('');
+  const phasesHtml = plan.phases.map((ph, pi) => {
+    const phDone = ph.indices.filter(i => arr[i]).length;
+    let body = '';
+    if (isList) {
+      body = ph.indices.map(i => {
+        const cell = getEffectiveCityCell(c, i);
+        const ex = getEx(cell.ex);
+        const col = CAT_COLORS[ex.cat] || '#d4af37';
+        const isDone = cell.isDone;
+        const isStatic = ex.unit === 'сек';
+        const rem = Math.max(1, cell.val - cell.partial);
+        const valTxt = (!isDone && cell.val !== cell.rawVal)
+          ? `<span class="strike-dim">${fmtAmt(cell.ex, cell.rawVal, true)}</span>${fmtAmt(cell.ex, cell.val)}`
+          : fmtAmt(cell.ex, cell.val);
+        return `<div class="step-row ${isDone ? 'done' : ''}" style="border-left-color:${isDone ? 'var(--emerald)' : col};" onclick="toggleCell('${id}',${i},true)">
+          <div class="step-check">${isDone ? '✓' : ''}</div>
+          <div class="step-info">
+            <div class="step-title">${i + 1}. ${ex.icon} ${esc(ex.name)}</div>
+            <div class="step-sub">${cell.partial > 0 ? `Зачтено ${fmtAmt(cell.ex, cell.partial)} · ост. ${fmtAmt(cell.ex, rem)}` : esc(ex.tip)}</div>
+          </div>
+          <div class="step-actions">
+            ${open && !isDone && isStatic ? `<button class="mini-ico-btn play" title="Таймер" onclick="event.stopPropagation();openStaticTimer('c','${id}',${i},${rem},'${cell.ex}',false)">▶</button>` : ''}
+            ${open && !isDone ? `<button class="mini-ico-btn" title="Заменить" onclick="event.stopPropagation();openRerollModal('c','${id}',${i},false)">🔄</button>` : ''}
+            <div class="step-val">${valTxt}</div>
+          </div>
+        </div>`;
+      }).join('');
+    } else {
+      body = `<div class="cells-grid">` + ph.indices.map(i => {
+        const cell = getEffectiveCityCell(c, i);
+        const ex = getEx(cell.ex);
+        const col = CAT_COLORS[ex.cat] || '#d4af37';
+        const isDone = cell.isDone;
+        const isNext = open && i === nextIdx;
+        const valCompact = cell.partial > 0 ? `${cell.partial}/${fmtAmt(cell.ex, cell.val, true)}` : fmtAmt(cell.ex, cell.val, true);
+        return `<div class="siege-cell ${isDone ? 'filled' : ''} ${isNext ? 'next-up' : ''}" onclick="toggleCell('${id}',${i},true)" title="${esc(ex.name)}: ${fmtAmt(cell.ex, cell.val)}">
+          <span class="sc-ico">${isDone ? '✓' : ex.icon}</span>
+          <span class="sc-val">${valCompact}</span>
+          <span class="sc-lbl">${ex.short}</span>
+          <span class="sc-bar" style="background:${col}"></span>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+    return `<div class="phase-block">
+      <div class="phase-head">
+        <span>Фаза ${pi + 1} · ${ph.name}</span>
+        <span class="ph-cnt" style="${phDone === ph.indices.length ? 'color:var(--emerald)' : ''}">${phDone}/${ph.indices.length}</span>
+      </div>
+      ${body}
+    </div>`;
+  }).join('');
+
+  let nextHtml = '';
+  if (open && nextIdx !== -1) {
+    const nc = getEffectiveCityCell(c, nextIdx);
+    const nex = getEx(nc.ex);
+    const isStatic = nex.unit === 'сек';
+    const rem = Math.max(1, nc.val - nc.partial);
+    const valHtml = nc.val !== nc.rawVal
+      ? `<span class="strike-dim">${fmtAmt(nc.ex, nc.rawVal)}</span><span style="color:var(--gold)">${fmtAmt(nc.ex, nc.val)}</span>`
+      : `<span style="color:var(--gold)">${fmtAmt(nc.ex, nc.val)}</span>`;
+    nextHtml = `<div class="next-card">
+      <div style="font-size:10.5px;color:var(--gold);text-transform:uppercase;font-weight:700;">Следующая клетка (#${nextIdx + 1} · ${nc.phaseName})</div>
+      <div style="font-size:13.5px;font-weight:800;margin-top:2px;">${nex.icon} ${esc(nex.name)} — ${valHtml}</div>
+      <div class="muted" style="font-size:11px;margin-top:1px;">${nc.partial > 0 ? `Зачтено: <b>${fmtAmt(nc.ex, nc.partial)}</b> · ост. <b>${fmtAmt(nc.ex, rem)}</b>` : esc(nex.tip)}</div>
+      <div style="display:flex;gap:5px;margin-top:8px;">
+        <button class="btn btn-sm" style="flex:1" onclick="fillNextCell('${id}')">✓ ${nc.partial > 0 ? `Добить (${fmtAmt(nc.ex, rem, true)})` : `Закрыть кл. ${nextIdx + 1}`}</button>
+        ${isStatic ? `<button class="btn btn-sm btn-emerald" onclick="openStaticTimer('c','${id}',${nextIdx},${rem},'${nc.ex}',false)">▶ ${rem}с</button>` : ''}
+        <button class="btn btn-sm btn-secondary" onclick="quickRestFromModal(60)" title="Отдых 60с">⏱</button>
+        <button class="btn btn-sm btn-secondary" onclick="openRerollModal('c','${id}',${nextIdx},false)" title="Заменить">🔄</button>
+      </div>
+    </div>`;
+  }
+
   openModal(`
-    <div class="modal-head"><h3>🏰 ${c.name}</h3><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="modal-head">
+      <h3>🏰 ${c.name}</h3>
+      <div class="view-toggle">
+        ${open && !done ? `<button class="btn btn-xs ${isPinned ? '' : 'btn-secondary'}" onclick="setActiveTarget('c','${id}');openCity('${id}')">${isPinned ? '📌' : 'В цель'}</button>` : ''}
+        <button class="btn btn-xs ${!isList ? '' : 'btn-secondary'}" onclick="setCityView('grid','${id}')">⊞</button>
+        <button class="btn btn-xs ${isList ? '' : 'btn-secondary'}" onclick="setCityView('list','${id}')">☰</button>
+        <button class="close-btn" style="margin-left:4px;" onclick="closeModal()">×</button>
+      </div>
+    </div>
     ${raid ? `<div class="raid-banner"><span>🔥 Набег! Закрой недостающие клетки или выпей «Кошку».</span></div>` : ''}
-    <p class="muted" style="margin-top:0;">
-      Осада: <b style="color:var(--gold)">${filled} / ${c.cells}</b> клеток · Цена: <b>${c.perCell} отжиманий/кл.</b>
+    <p class="muted" style="margin-top:0;margin-bottom:6px;">
+      Осада-сет: <b style="color:var(--gold)">${filled} / ${c.cells}</b> · Захват: <b style="color:var(--gold)">+50 XP · +${capCr} 🪙</b>
+      ${state.easyMode ? ' · <span style="color:#fbd38d">🌙×0.75</span>' : ''}
+      ${state.owlActive ? ' · <span style="color:#d6bcfa">🦉−25%</span>' : ''}
     </p>
-    ${!open ? `<p style="color:var(--danger);font-size:12px;">🔒 Город закрыт. Пройди соседний узел или включи «Свободный режим».</p>` : ''}
-    <div class="cells-grid" style="${!open ? 'opacity:0.45;pointer-events:none;' : ''}">${grid}</div>
-    ${open && filled < c.cells ? `<button class="btn btn-full" onclick="fillNextCell('${id}')">+1 клетка (${c.perCell} отж.)</button>` : ''}
+    ${!open ? `<p style="color:var(--danger);font-size:12px;margin-bottom:6px;">🔒 Замок закрыт. Пройди одну из троп до ворот или включи «Свободный режим».</p>${renderIncomingRoadsHint('c:' + id)}` : ''}
+    ${nextHtml}
+    <div style="${!open ? 'opacity:0.45;pointer-events:none;' : ''}">${phasesHtml}</div>
+    ${(state.elixirs.owl || 0) > 0 && open && !done && !state.owlActive ? `<button class="btn btn-secondary btn-full btn-sm" style="margin-top:6px;" onclick="useElixir('owl');openCity('${id}')">🦉 Выпить «Неясыть» (−25% на след. клетку)</button>` : ''}
     ${raid ? `<button class="btn btn-secondary btn-full btn-sm" style="margin-top:7px;" onclick="useElixir('cat');openCity('${id}')">🐱 Выпить «Кошку» (отбить набег)</button>` : ''}
-    ${filled >= c.cells && !raid ? `<div style="text-align:center;color:var(--emerald);font-weight:700;padding:8px;">🚩 Город захвачен!</div>` : ''}
+    ${done ? `<div style="text-align:center;color:var(--emerald);font-weight:700;padding:8px;">🚩 Город захвачен!</div>${renderIncomingRoadsHint('c:' + id)}` : ''}
   `);
 }
 
-function toggleCell(cityId, idx) {
+function toggleCell(cityId, idx, reopen = true) {
   const c = CITIES.find(x => x.id === cityId);
-  if (!isUnlocked(c)) return;
+  if (!isUnlocked(c, 'c')) return;
+  if (!state.map.cells[cityId] || state.map.cells[cityId].length !== c.cells) {
+    state.map.cells[cityId] = Array(c.cells).fill(false);
+  }
   const arr = state.map.cells[cityId];
-  const was = arr[idx];
+  const cell = getEffectiveCityCell(c, idx);
+  const ex = getEx(cell.ex);
+  const was = !!arr[idx];
+  const rem = Math.max(0, cell.val - cell.partial);
   arr[idx] = !was;
   if (!was) {
-    state.totalPushups += c.perCell;
-    ensureDayStat().pushups += c.perCell;
+    if (state.map.partial) delete state.map.partial[cell.key];
+    const usedOwl = consumeOwlIfActive();
+    applyExerciseVolume(cell.ex, rem > 0 ? rem : cell.val);
     state.map.lastMapActivity = todayStr();
+    const rew = calcExReward(cell.ex, rem > 0 ? rem : cell.val, 1.0);
+    const cr = mapCrowns(rew.cr);
     haptic('medium');
-    grantRewards('str', 10, 5, `🏰 ${c.name} (кл. ${idx+1})`, { kind: 'cell', cityId, idx, reps: c.perCell });
+    grantRewards('str', rew.xp, cr, `🏰 ${c.name} кл.${idx + 1} (${ex.icon} ${fmtAmt(cell.ex, cell.val)})`, {
+      kind: 'cell', cityId, idx, ex: cell.ex, val: rem > 0 ? rem : cell.val
+    });
+    if (usedOwl) showToast(`🦉 «Неясыть» срезала цену клетки на 25%!`);
     if (arr.filter(Boolean).length === c.cells) {
       if (state.map.raids && state.map.raids[cityId]) {
         delete state.map.raids[cityId];
-        grantRewards('str', 30, 25, `🛡️ Набег отбит: ${c.name}`);
-        showToast(`🛡️ Набег на ${c.name} отбит!`);
+        const rCr = mapCrowns(25);
+        grantRewards('str', 30, rCr, `🛡️ Набег отбит: ${c.name}`);
+        showToast(`🛡️ Набег на ${c.name} отбит! (+${rCr} 🪙)`);
       } else {
-        grantRewards('str', 50, 40, `🚩 Захват: ${c.name}`);
-        showToast(`🚩 Город ${c.name} захвачен! (+50 XP, +40 🪙)`);
+        const cCr = mapCrowns(40);
+        grantRewards('str', 50, cCr, `🚩 Захват: ${c.name}`);
+        showToast(`🚩 Город ${c.name} захвачен! (+50 XP, +${cCr} 🪙)`);
       }
       haptic('success');
     }
   } else {
-    state.totalPushups = Math.max(0, state.totalPushups - c.perCell);
-    ensureDayStat().pushups = Math.max(0, ensureDayStat().pushups - c.perCell);
+    applyExerciseVolume(cell.ex, -cell.val);
     haptic('light');
   }
-  saveState(); renderAll(); openCity(cityId);
+  saveState(); renderAll();
+  if (reopen) openCity(cityId);
 }
 
 function fillNextCell(cityId) {
   const idx = (state.map.cells[cityId] || []).findIndex(v => !v);
-  if (idx !== -1) toggleCell(cityId, idx);
+  if (idx !== -1) toggleCell(cityId, idx, true);
 }
 
 function openBoss(id) {
   const b = BOSSES.find(x => x.id === id);
-  const open = isUnlocked(b);
+  const open = isUnlocked(b, 'b');
   const done = state.map.bosses.includes(id);
+  const rec = Math.max(state.bestPushups || 0, (state.exRecords && state.exRecords.push_classic) || 0);
+  const left = Math.max(0, b.reps - rec);
+  const pct = Math.min(100, Math.round((rec / (b.reps || 1)) * 100));
+  const bossCr = mapCrowns(b.cr);
   haptic('light');
   openModal(`
     <div class="modal-head"><h3>💀 Босс: ${b.name}</h3><button class="close-btn" onclick="closeModal()">×</button></div>
-    <p>Выполни <b>${b.reps} отжиманий за один непрерывный подход</b>, чтобы открыть дороги дальше.</p>
-    <p class="muted">Награда: <b style="color:var(--gold)">+${b.xp} XP (Сила) · +${b.cr} 🪙</b></p>
-    ${!open && !done ? `<p style="color:var(--danger);font-size:12px;">🔒 Путь закрыт. Сначала захвати соседний город.</p>` : ''}
+    <p style="margin-top:0;">Выполни <b>${b.reps} отжиманий за один непрерывный подход</b>, чтобы открыть дороги дальше.</p>
+    <div class="boss-ready-box">
+      <div class="boss-ready-head">
+        <span>Нужно: <b>${b.reps}</b> · Твой рекорд: <b style="color:var(--gold)">${rec}</b></span>
+        <span style="font-weight:700;color:${left === 0 ? 'var(--emerald)' : '#fbd38d'}">${left === 0 ? '✓ Готов!' : `ост. +${left}`}</span>
+      </div>
+      <div class="goal-subbar" style="margin:2px 0 0;"><div class="goal-subfill" style="width:${pct}%;${left === 0 ? 'background:var(--emerald);' : ''}"></div></div>
+    </div>
+    <p class="muted">Награда: <b style="color:var(--gold)">+${b.xp} XP (Сила) · +${bossCr} 🪙</b></p>
+    ${!open && !done ? `<p style="color:var(--danger);font-size:12px;">🔒 Путь закрыт. Сначала расчисти тропу до босса или включи «Свободный режим».</p>${renderIncomingRoadsHint('b:' + id)}` : ''}
     ${done
       ? `<div style="text-align:center;color:var(--emerald);font-weight:700;padding:10px;">⚔️ Босс повержен!</div>
+         ${renderIncomingRoadsHint('b:' + id)}
          <button class="btn btn-secondary btn-full btn-sm" onclick="toggleBoss('${id}')">Снять отметку</button>`
       : `<button class="btn btn-full" ${!open ? 'disabled style="opacity:0.4"' : ''} onclick="toggleBoss('${id}')">⚔️ Подтвердить победу (${b.reps} за раз)</button>`
     }
@@ -1914,16 +3321,20 @@ function toggleBoss(id) {
   const b = BOSSES.find(x => x.id === id);
   const idx = state.map.bosses.indexOf(id);
   if (idx === -1) {
+    if (!isUnlocked(b, 'b')) return;
     state.map.bosses.push(id);
+    if (!state.exRecords) state.exRecords = {};
+    if (b.reps > (state.exRecords.push_classic || 0)) state.exRecords.push_classic = b.reps;
     if (b.reps > state.bestPushups) state.bestPushups = b.reps;
-    state.totalPushups += b.reps;
-    ensureDayStat().pushups += b.reps;
+    applyExerciseVolume('push_classic', b.reps);
     state.map.lastMapActivity = todayStr();
+    const bossCr = mapCrowns(b.cr);
     haptic('success');
-    grantRewards('str', b.xp, b.cr, `💀 Босс повержен: ${b.name}`, { kind: 'boss', bossId: id, reps: b.reps });
-    showToast(`💀 ${b.name} повержен! (+${b.cr} 🪙)`);
+    grantRewards('str', b.xp, bossCr, `💀 Босс повержен: ${b.name} (${b.reps})`, { kind: 'boss', bossId: id, reps: b.reps });
+    showToast(`💀 ${b.name} повержен! (+${bossCr} 🪙)`);
   } else {
     state.map.bosses.splice(idx, 1);
+    applyExerciseVolume('push_classic', -b.reps);
     haptic('light');
   }
   saveState(); renderAll(); closeModal();
@@ -2059,16 +3470,20 @@ function renderHeatmap() {
 
 function showHmDay(ds) {
   haptic('select');
-  const st = (state.dailyStats && state.dailyStats[ds]) || { xp: 0, cr: 0, pushups: 0, protein: 0, water: 0 };
+  const st = (state.dailyStats && state.dailyStats[ds]) || { xp: 0, cr: 0, pushups: 0, squat: 0, plank: 0, abs: 0, protein: 0 };
+  const extras = [];
+  if (st.squat) extras.push(`🦵 <b>${st.squat}</b>`);
+  if (st.plank) extras.push(`🪵 <b>${fmtPlankTotal(st.plank)}</b>`);
+  if (st.abs) extras.push(`🔥 <b>${st.abs}</b>`);
   document.getElementById('hmDetail').innerHTML = `
-    <b>${ds}</b> · ⚡ <b>${st.xp} XP</b> · 💪 <b>${st.pushups}</b> отж. · 🥩 <b>${st.protein}г</b> · 💧 <b>${st.water}мл</b>`;
+    <b>${ds}</b> · ⚡ <b>${st.xp || 0} XP</b> · 💪 <b>${st.pushups || 0}</b> отж.${extras.length ? ' · ' + extras.join(' · ') : ''} · 🥩 <b>${st.protein || 0}г</b>`;
 }
 
 // ==================== WEEKLY REPORT ====================
 function openWeeklyReport() {
   haptic('light');
   const t = todayStr();
-  let xp = 0, cr = 0, push = 0, active = 0, protSum = 0, protDays = 0;
+  let xp = 0, cr = 0, push = 0, squat = 0, plank = 0, abs = 0, active = 0, protSum = 0, protDays = 0;
   for (let i = 0; i < 7; i++) {
     const ds = addDaysStr(t, -i);
     const st = state.dailyStats && state.dailyStats[ds];
@@ -2076,6 +3491,9 @@ function openWeeklyReport() {
       xp += st.xp || 0;
       cr += st.cr || 0;
       push += st.pushups || 0;
+      squat += st.squat || 0;
+      plank += st.plank || 0;
+      abs += st.abs || 0;
       if ((st.xp || 0) > 0) active++;
       if ((st.protein || 0) > 0) { protSum += st.protein; protDays++; }
     }
@@ -2100,7 +3518,8 @@ function openWeeklyReport() {
       <div class="wk-card"><div class="wk-val" style="color:${wColor}">${wDeltaTxt}</div><div class="wk-lbl">Динамика веса (${wRecent.toFixed(1)})</div></div>
     </div>
     <p style="text-align:center;font-size:12.5px;color:var(--muted);margin:10px 0 4px;">
-      Текущий стрик: <b style="color:var(--gold)">🔥 ${state.streak} дн.</b> · Городов взято: <b style="color:var(--gold)">${countCapturedCities(state)}/${CITIES.length}</b>
+      Ноги: <b style="color:var(--steel)">${squat}</b> · Планка: <b style="color:var(--emerald)">${fmtPlankTotal(plank)}</b> · Пресс: <b style="color:var(--amethyst)">${abs}</b><br>
+      Стрик: <b style="color:var(--gold)">🔥 ${state.streak} дн.</b> · Троп: <b style="color:var(--gold)">${countClearedRoads(state)}/${ROADS.length}</b> · Городов: <b style="color:var(--gold)">${countCapturedCities(state)}/${CITIES.length}</b>
     </p>
     <button class="btn btn-full" style="margin-top:10px;" onclick="closeModal()">Продолжить Тракт</button>
   `);
@@ -2184,27 +3603,190 @@ function toggleTimerSound() {
 }
 
 // ==================== FORM (BODY / GYM + LIFT CHARTS) ====================
-function logPushups(n) {
-  state.totalPushups += n;
-  ensureDayStat().pushups += n;
-  const xp = Math.max(5, Math.round(n * 0.8));
-  const cr = Math.max(2, Math.round(n * 0.4));
-  haptic('medium');
-  grantRewards('str', xp, cr, `💪 Отжимания: ${n}`, { kind: 'pushups', reps: n });
-  showToast(`+${n} отжиманий · +${Math.round(xp * getMult())} XP`);
+function onSelectEx(id) {
+  selectedExId = id;
+  haptic('select');
+  renderExerciseLogger();
+}
+function feedExerciseToActiveTarget(exId, val) {
+  const t = getActiveTarget();
+  if (!t || !t.open || t.done) return null;
+  if (!state.map.partial) state.map.partial = {};
+  const isCity = t.kind === 'c';
+  if (isCity) {
+    if (!state.map.cells[t.id] || state.map.cells[t.id].length !== t.total) state.map.cells[t.id] = Array(t.total).fill(false);
+  } else {
+    if (!state.map.roads[t.id] || state.map.roads[t.id].length !== t.total) state.map.roads[t.id] = Array(t.total).fill(false);
+  }
+  const arr = isCity ? state.map.cells[t.id] : state.map.roads[t.id];
+  const indices = [];
+  for (let i = 0; i < t.total; i++) {
+    if (arr[i]) continue;
+    const cell = isCity ? getEffectiveCityCell(t.obj, i) : getEffectiveRoadStep(t.obj, i);
+    if (cell.ex === exId) indices.push(i);
+  }
+  if (!indices.length) return null;
+
+  let rem = val;
+  let closed = 0;
+  let used = 0;
+  let lastPartial = null;
+  for (const i of indices) {
+    if (rem <= 0) break;
+    const cell = isCity ? getEffectiveCityCell(t.obj, i) : getEffectiveRoadStep(t.obj, i);
+    const need = Math.max(1, cell.val - cell.partial);
+    const take = Math.min(rem, need);
+    rem -= take;
+    used += take;
+    if (cell.partial + take >= cell.val) {
+      arr[i] = true;
+      delete state.map.partial[cell.key];
+      consumeOwlIfActive();
+      closed++;
+    } else {
+      state.map.partial[cell.key] = cell.partial + take;
+      lastPartial = { idx: i, cur: cell.partial + take, total: cell.val };
+    }
+  }
+  state.map.lastMapActivity = todayStr();
+  let completedTarget = false;
+  if (arr.filter(Boolean).length === t.total) {
+    completedTarget = true;
+    if (isCity) {
+      if (state.map.raids && state.map.raids[t.id]) {
+        delete state.map.raids[t.id];
+        grantRewards('str', 30, mapCrowns(25), `🛡️ Набег отбит: ${t.obj.name}`);
+      } else {
+        grantRewards('str', 50, mapCrowns(40), `🚩 Захват: ${t.obj.name}`);
+      }
+    } else {
+      grantRewards('str', 25, mapCrowns(18), `🚩 Тропа пройдена: ${getNodeLabel(t.obj.a)} ↔ ${getNodeLabel(t.obj.b)}`);
+    }
+  }
+  const name = isCity ? t.obj.name : `${getNodeLabel(t.obj.a)} ↔ ${getNodeLabel(t.obj.b)}`;
+  return { name, used, closed, lastPartial, completedTarget };
+}
+
+function logExercise(val, exId = selectedExId) {
+  val = Math.round(val);
+  if (!val || val <= 0) return;
+  const ex = getEx(exId);
+  applyExerciseVolume(exId, val);
+  if (!state.exRecords) state.exRecords = {};
+  if (val > (state.exRecords[exId] || 0)) state.exRecords[exId] = val;
+  if (exId === 'push_classic' && val > state.bestPushups) state.bestPushups = val;
+  const mapRes = state.formToMap ? feedExerciseToActiveTarget(exId, val) : null;
+  const rew = calcExReward(exId, val, 1.0);
+  const cr = mapRes ? mapCrowns(rew.cr) : rew.cr;
+  haptic(mapRes && mapRes.closed ? 'success' : 'medium');
+  const suffix = mapRes ? (mapRes.closed ? ` → 🗺️ ×${mapRes.closed}` : ' → 🗺️ в зачёт') : '';
+  grantRewards('str', rew.xp, cr, `${ex.icon} ${ex.name}: ${fmtAmt(exId, val)}${suffix}`, { kind: 'exercise', ex: exId, val });
+  if (mapRes && mapRes.completedTarget) {
+    showToast(`🚩 ${mapRes.name} пройден за счёт подхода!`);
+  } else if (mapRes && mapRes.closed > 0) {
+    showToast(`${ex.icon} +${fmtAmt(exId, val)} → закрыто кл.: ${mapRes.closed} (${mapRes.name})`);
+  } else if (mapRes && mapRes.lastPartial) {
+    showToast(`${ex.icon} +${fmtAmt(exId, val)} → кл. ${mapRes.lastPartial.idx + 1} (${mapRes.lastPartial.cur}/${fmtAmt(exId, mapRes.lastPartial.total, true)})`);
+  } else {
+    showToast(`${ex.icon} +${fmtAmt(exId, val)} · +${Math.round(rew.xp * getMult())} XP`);
+  }
   saveState(); renderAll();
 }
-function openSetRecord() {
+function promptCustomExercise() {
+  const ex = getEx(selectedExId);
   openModal(`
-    <div class="modal-head"><h3>Рекорд отжиманий за подход</h3><button class="close-btn" onclick="closeModal()">×</button></div>
-    <label>Максимум за 1 подход</label>
-    <input type="number" id="recInput" value="${state.bestPushups}">
-    <button class="btn btn-full" style="margin-top:12px;" onclick="saveRecord()">Сохранить</button>
+    <div class="modal-head"><h3>${ex.icon} ${esc(ex.name)}</h3><button class="close-btn" onclick="closeModal()">×</button></div>
+    <label>Сколько выполнил (${ex.unit})?</label>
+    <input type="number" id="customExVal" placeholder="${ex.unit === 'сек' ? 'Напр. 75' : 'Напр. 25'}" autofocus>
+    <button class="btn btn-full" style="margin-top:12px;" onclick="const v=parseInt(document.getElementById('customExVal').value);if(v>0){logExercise(v);closeModal();}">Записать</button>
   `);
 }
-function saveRecord() {
-  state.bestPushups = Math.max(0, parseInt(document.getElementById('recInput').value) || 0);
+function openRecordsModal() {
+  const pushIds = Object.keys(EXERCISES).filter(id => EXERCISES[id].cat === 'pushup');
+  const otherIds = ['squat', 'lunge', 'wall_sit', 'plank', 'side_plank', 'crunch', 'leg_raise', 'bicycle'];
+  const row = id => {
+    const ex = getEx(id);
+    const val = (state.exRecords && state.exRecords[id]) || (id === 'push_classic' ? state.bestPushups : 0) || 0;
+    return `<div class="log-item">
+      <span>${ex.icon} ${esc(ex.name)}</span>
+      <input type="number" id="rec_${id}" value="${val}" style="width:76px;padding:4px 7px;text-align:center;">
+    </div>`;
+  };
+  openModal(`
+    <div class="modal-head"><h3>🏆 Рекорды за 1 подход</h3><button class="close-btn" onclick="closeModal()">×</button></div>
+    <div class="muted" style="font-weight:700;margin-bottom:4px;">Отжимания (раз)</div>
+    ${pushIds.map(row).join('')}
+    <div class="muted" style="font-weight:700;margin:10px 0 4px;">Ноги, планка (сек), пресс (раз)</div>
+    ${otherIds.map(row).join('')}
+    <button class="btn btn-full" style="margin-top:12px;" onclick="saveAllRecords()">Сохранить рекорды</button>
+  `);
+}
+function saveAllRecords() {
+  if (!state.exRecords) state.exRecords = {};
+  Object.keys(EXERCISES).forEach(id => {
+    const el = document.getElementById('rec_' + id);
+    if (el) state.exRecords[id] = Math.max(0, parseInt(el.value) || 0);
+  });
+  state.bestPushups = Math.max(state.bestPushups || 0, state.exRecords.push_classic || 0);
   checkAchievements(); haptic('success'); closeModal(); saveState(); renderAll();
+  showToast('🏆 Рекорды обновлены');
+}
+function renderExerciseLogger() {
+  const sel = document.getElementById('exSelect');
+  if (!sel.options.length) {
+    sel.innerHTML = ['pushup', 'squat', 'plank', 'abs'].map(cat => {
+      const opts = Object.keys(EXERCISES)
+        .filter(id => EXERCISES[id].cat === cat)
+        .map(id => {
+          const ex = EXERCISES[id];
+          return `<option value="${id}">${ex.icon} ${ex.name} (×${ex.mult})</option>`;
+        }).join('');
+      return `<optgroup label="${CAT_NAMES[cat]}">${opts}</optgroup>`;
+    }).join('');
+  }
+  sel.value = selectedExId;
+  const ex = getEx(selectedExId);
+  const pr = (state.exRecords && state.exRecords[selectedExId]) || (selectedExId === 'push_classic' ? state.bestPushups : 0) || 0;
+  document.getElementById('exTipTxt').textContent = ex.tip;
+  document.getElementById('exPrTxt').textContent = fmtAmt(selectedExId, pr);
+  document.getElementById('exMultTxt').textContent = `×${ex.mult} XP`;
+
+  const isStatic = ex.unit === 'сек';
+  const presets = isStatic ? [30, 45, 60] : [5, 10, 15, 20];
+  document.getElementById('exQuickBtns').innerHTML = presets.map(v =>
+    `<button class="btn btn-secondary btn-sm" onclick="logExercise(${v})">+${fmtAmt(selectedExId, v, true)}</button>`
+  ).join('')
+    + (isStatic ? `<button class="btn btn-emerald btn-sm" onclick="openStaticTimer('form','manual',0,60,'${selectedExId}',true)">▶ 60с</button>` : '')
+    + `<button class="btn btn-sm" onclick="promptCustomExercise()">±Своё</button>`;
+
+  const totals = state.exTotals || {};
+  const chips = Object.keys(EXERCISES)
+    .filter(id => EXERCISES[id].cat === 'pushup' && ((totals[id] || 0) > 0 || id === 'push_classic' || id === 'push_diamond'))
+    .map(id => {
+      const e = EXERCISES[id];
+      return `<span class="ex-chip ${id === selectedExId ? 'active' : ''}" onclick="onSelectEx('${id}')">${e.icon} ${e.short}: <b>${totals[id] || 0}</b></span>`;
+    }).join('');
+  document.getElementById('pushupBreakdown').innerHTML = chips;
+
+  const ftm = document.getElementById('formToMapToggle');
+  const fth = document.getElementById('formToMapHint');
+  if (ftm) ftm.checked = !!state.formToMap;
+  if (fth) {
+    if (!state.formToMap) {
+      fth.innerHTML = '<span>Выключено — записи идут только в статистику и XP.</span>';
+    } else {
+      const t = getActiveTarget();
+      if (!t) {
+        fth.innerHTML = '<span>Все цели на карте уже закрыты.</span>';
+      } else {
+        const nc = t.kind === 'c' ? getEffectiveCityCell(t.obj, t.nextIdx) : getEffectiveRoadStep(t.obj, t.nextIdx);
+        const nex = getEx(nc.ex);
+        const tName = t.kind === 'c' ? t.obj.name : `${getNodeLabel(t.obj.a)}↔${getNodeLabel(t.obj.b)}`;
+        fth.innerHTML = `<span>Цель: <b>${esc(tName)}</b> · ${nex.icon} ${nex.short} (${nc.partial}/${fmtAmt(nc.ex, nc.val, true)})</span>`
+          + (nc.ex !== selectedExId ? `<button class="btn btn-xs btn-secondary" style="flex:0 0 auto;" onclick="onSelectEx('${nc.ex}')">Выбрать</button>` : '');
+      }
+    }
+  }
 }
 
 function addWeight() {
@@ -2254,8 +3836,10 @@ function buildLineChart(points, opts = {}) {
 function renderForm() {
   renderTimerUI();
   document.getElementById('totalPushupsTxt').textContent = state.totalPushups;
-  document.getElementById('bestPushupsVal').textContent = state.bestPushups;
-  document.getElementById('bestPushupsTxt').textContent = state.bestPushups;
+  document.getElementById('totalSquatsTxt').textContent = sumCategoryTotal('squat');
+  document.getElementById('totalPlankTxt').textContent = fmtPlankTotal(sumCategoryTotal('plank'));
+  document.getElementById('totalAbsTxt').textContent = sumCategoryTotal('abs');
+  renderExerciseLogger();
   document.getElementById('targetWeightTxt').textContent = Number(state.targetWeight).toFixed(1);
 
   const ws = state.weights.slice(-14).map(w => ({ v: w.val }));
@@ -2269,20 +3853,100 @@ function renderForm() {
     </div>`;
   }).join('');
 
-  document.getElementById('liftsList').innerHTML = state.lifts.map(l => `
-    <div class="lift-item">
-      <div style="flex:1;cursor:pointer;" onclick="openLiftChart('${l.id}')">
-        <div style="font-weight:700;">${esc(l.name)}</div>
-        <div class="lift-pr">PR: ${l.pr} кг · <span class="muted">записей: ${(l.history || []).length}</span></div>
+  renderGymSessionBar();
+  document.getElementById('liftsList').innerHTML = state.lifts.map(l => {
+    const e1rm = calc1RM(l.weight, l.reps);
+    return `<div class="lift-item">
+      <div style="flex:1;min-width:0;cursor:pointer;" onclick="openLiftChart('${l.id}')">
+        <div style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(l.name)}</div>
+        <div class="lift-pr">PR: ${l.pr} кг · <span class="muted">1ПМ ≈ <b>${e1rm}</b> кг</span></div>
       </div>
-      <div style="display:flex;align-items:center;gap:5px;">
-        <span style="font-weight:700;font-size:13px;">${l.weight}×${l.reps}</span>
-        <button class="btn btn-xs btn-secondary" onclick="openLiftChart('${l.id}')" title="График">📈</button>
+      <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+        <span style="font-weight:700;font-size:12.5px;margin-right:2px;">${l.weight}×${l.reps}</span>
+        <button class="btn btn-xs btn-emerald" onclick="addGymSet('${l.id}')" title="Добавить подход в тренировку">+Сет</button>
         <button class="btn btn-xs btn-secondary" onclick="editLift('${l.id}')" title="Обновить">✎</button>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
+  const gh = document.getElementById('gymHistoryBox');
+  if (gh) {
+    const wsHist = (state.gymWorkouts || []).slice(0, 3);
+    gh.innerHTML = wsHist.length
+      ? `<div class="muted" style="font-weight:700;font-size:10.5px;margin-bottom:3px;">Последние тренировки:</div>`
+        + wsHist.map(w => `<div class="log-item"><span>🏋️ ${w.date} · ${w.sets} подх.</span><b>${w.tonnage.toLocaleString('ru-RU')} кг</b></div>`).join('')
+      : '';
+  }
 }
 
+
+function calc1RM(w, r) {
+  w = Number(w) || 0; r = Number(r) || 0;
+  if (w <= 0 || r <= 0) return 0;
+  if (r === 1) return Math.round(w * 10) / 10;
+  return Math.round(w * (1 + r / 30) * 10) / 10;
+}
+function addGymSet(liftId, customW = null, customR = null, silent = false) {
+  const l = state.lifts.find(x => x.id === liftId);
+  if (!l) return;
+  const w = customW != null ? customW : l.weight;
+  const r = customR != null ? customR : l.reps;
+  if (!Array.isArray(state.gymSession)) state.gymSession = [];
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  state.gymSession.push({ id: uid(), liftId: l.id, name: l.name, w, r, time });
+  if (!silent) {
+    haptic('light');
+    showToast(`+Сет: ${l.name} ${w}×${r} (${Math.round(w * r)} кг)`);
+    saveState(); renderForm();
+  }
+}
+function removeGymSet(setId) {
+  state.gymSession = (state.gymSession || []).filter(s => s.id !== setId);
+  haptic('light'); saveState(); renderForm();
+}
+function clearGymSession() {
+  state.gymSession = [];
+  haptic('light'); saveState(); renderForm();
+}
+function renderGymSessionBar() {
+  const box = document.getElementById('gymSessionBar');
+  if (!box) return;
+  const sess = state.gymSession || [];
+  if (!sess.length) { box.innerHTML = ''; return; }
+  const tonnage = Math.round(sess.reduce((s, x) => s + (x.w * x.r), 0));
+  const pills = sess.slice(-8).map(x =>
+    `<span class="gym-set-pill">${esc(x.name.split(' ')[0])} <b>${x.w}×${x.r}</b><button onclick="removeGymSet('${x.id}')">×</button></span>`
+  ).join('');
+  box.innerHTML = `<div class="gym-session-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span style="font-size:12px;font-weight:800;color:#68d391;">🏋️ Активная тренировка</span>
+      <span style="font-size:12px;"><b>${sess.length}</b> подх. · <b style="color:var(--gold)">${tonnage.toLocaleString('ru-RU')} кг</b></span>
+    </div>
+    <div class="gym-sess-sets">${sess.length > 8 ? `<span class="muted" style="font-size:10px;">+${sess.length - 8} ещё</span>` : ''}${pills}</div>
+    <div class="row">
+      <button class="btn btn-sm" style="flex:3" onclick="finishGymWorkout()">✓ Завершить тренировку</button>
+      <button class="btn btn-secondary btn-xs" style="flex:1" onclick="clearGymSession()">Очистить</button>
+    </div>
+  </div>`;
+}
+function finishGymWorkout() {
+  const sess = state.gymSession || [];
+  if (!sess.length) return;
+  const sets = sess.length;
+  const tonnage = Math.round(sess.reduce((s, x) => s + (x.w * x.r), 0));
+  const xp = Math.min(120, Math.max(40, 35 + sets * 4));
+  const cr = Math.min(75, Math.max(25, 20 + sets * 2));
+  if (!Array.isArray(state.gymWorkouts)) state.gymWorkouts = [];
+  state.gymWorkouts.unshift({ date: todayStr(), sets, tonnage, xp, cr });
+  if (state.gymWorkouts.length > 20) state.gymWorkouts.length = 20;
+  state.gymSession = [];
+  const d2 = state.quests.find(q => q.id === 'd2');
+  const checkedD2 = !!(d2 && !d2.done);
+  if (checkedD2) d2.done = true;
+  grantRewards('str', xp, cr, `🏋️ Зал: ${sets} подх., тоннаж ${tonnage.toLocaleString('ru-RU')} кг`, checkedD2 ? { kind: 'quest', qid: 'd2' } : null);
+  haptic('success');
+  showToast(`🏋️ Тренировка закрыта! ${tonnage.toLocaleString('ru-RU')} кг · +${Math.round(xp * getMult())} XP`);
+  saveState(); renderAll();
+}
 function openLiftChart(id) {
   const l = state.lifts.find(x => x.id === id);
   if (!l) return;
@@ -2297,7 +3961,7 @@ function openLiftChart(id) {
   }).join('');
   openModal(`
     <div class="modal-head"><h3>📈 ${esc(l.name)}</h3><button class="close-btn" onclick="closeModal()">×</button></div>
-    <p class="muted" style="margin-top:0;">Лучший вес (PR): <b style="color:var(--gold)">${l.pr} кг</b></p>
+    <p class="muted" style="margin-top:0;">Лучший вес (PR): <b style="color:var(--gold)">${l.pr} кг</b> · Текущий 1ПМ: <b style="color:var(--steel)">≈ ${calc1RM(l.weight, l.reps)} кг</b> · Макс. 1ПМ: <b style="color:var(--emerald)">≈ ${Math.max(calc1RM(l.weight, l.reps), ...((l.history || []).map(h => calc1RM(h.w, h.r))))} кг</b></p>
     <svg viewBox="0 0 360 140" style="width:100%;height:auto;margin-bottom:8px;">${svg}</svg>
     ${rows}
     <button class="btn btn-full btn-sm" style="margin-top:12px;" onclick="editLift('${id}')">+ Записать новый вес</button>
@@ -2339,6 +4003,10 @@ function editLift(id) {
       <div><label>Рабочий вес (кг)</label><input id="elW" type="number" step="0.5" value="${l.weight}"></div>
       <div><label>Повторы</label><input id="elR" type="number" value="${l.reps}"></div>
     </div>
+    <div class="switch-row" style="margin-top:10px;margin-bottom:0;">
+      <span>Добавить в тоннаж текущей тренировки</span>
+      <label class="switch"><input type="checkbox" id="elAddSess" checked><span class="slider"></span></label>
+    </div>
     <button class="btn btn-full" style="margin-top:12px;" onclick="updateLift('${id}')">Записать подход</button>
     <button class="btn btn-danger btn-full btn-sm" style="margin-top:8px;" onclick="deleteLift('${id}')">Удалить упражнение</button>
   `);
@@ -2348,6 +4016,8 @@ function updateLift(id) {
   const w = parseFloat(document.getElementById('elW').value) || 0;
   const r = parseInt(document.getElementById('elR').value) || 0;
   const t = todayStr();
+  const addSessEl = document.getElementById('elAddSess');
+  if (addSessEl && addSessEl.checked && w > 0 && r > 0) addGymSet(id, w, r, true);
   l.weight = w; l.reps = r;
   if (!l.history) l.history = [];
   const ex = l.history.find(h => h.date === t);
@@ -2385,6 +4055,10 @@ function buyElixir(id) {
 function useElixir(id) {
   const e = ELIXIRS.find(x => x.id === id);
   if (!e) return;
+  if (id === 'owl' && state.owlActive) {
+    showToast('🦉 «Неясыть» уже активна на следующую клетку!');
+    return;
+  }
   if ((state.elixirs[id] || 0) <= 0) {
     if (state.crowns >= e.cost) {
       state.crowns -= e.cost;
@@ -2416,6 +4090,17 @@ function useElixir(id) {
       addLog('🐱 Выпита «Кошка»: щит от набегов на 3 дня');
       haptic('success'); showToast('🐱 Щит от набегов на 3 дня!');
     }
+  } else if (id === 'owl') {
+    state.elixirs.owl--;
+    state.owlActive = true;
+    addLog('🦉 Выпита «Неясыть»: −25% к цене следующей клетки!');
+    haptic('success'); showToast('🦉 Неясыть активна: −25% на след. клетку!');
+  } else if (id === 'blizzard') {
+    state.elixirs.blizzard--;
+    const base = Math.max(Date.now(), state.blizzardUntil || 0);
+    state.blizzardUntil = base + 24 * 60 * 60 * 1000;
+    addLog('❄️ Выпита «Пурга»: +50% крон за карту на 24 часа!');
+    haptic('success'); showToast('❄️ Пурга активна: +50% крон на 24 ч!');
   }
   saveState(); renderAll();
 }
@@ -2508,10 +4193,16 @@ function undoLog(idx) {
   else if (u.kind === 'contract' && state.dailyContract) state.dailyContract.done = false;
   else if (u.kind === 'cell') {
     if (state.map.cells[u.cityId]) state.map.cells[u.cityId][u.idx] = false;
-    state.totalPushups = Math.max(0, state.totalPushups - (u.reps || 0));
+    if (u.ex) applyExerciseVolume(u.ex, -(u.val || 0), u.date || todayStr());
+    else state.totalPushups = Math.max(0, state.totalPushups - (u.reps || 0));
+  } else if (u.kind === 'road') {
+    if (state.map.roads && state.map.roads[u.roadId]) state.map.roads[u.roadId][u.idx] = false;
+    if (u.ex) applyExerciseVolume(u.ex, -(u.val || 0), u.date || todayStr());
   } else if (u.kind === 'boss') {
     state.map.bosses = state.map.bosses.filter(x => x !== u.bossId);
-    state.totalPushups = Math.max(0, state.totalPushups - (u.reps || 0));
+    if (u.reps) applyExerciseVolume('push_classic', -u.reps, u.date || todayStr());
+  } else if (u.kind === 'exercise') {
+    applyExerciseVolume(u.ex, -(u.val || 0), u.date || todayStr());
   } else if (u.kind === 'pushups') {
     state.totalPushups = Math.max(0, state.totalPushups - (u.reps || 0));
   } else if (u.kind === 'skill') {
@@ -2524,17 +4215,23 @@ function undoLog(idx) {
 
 function openSettings() {
   haptic('light');
-  const kb = (lastPayloadBytes / 1024).toFixed(1);
+  const kbNum = lastPayloadBytes / 1024;
+  const kb = kbNum.toFixed(1);
+  const estChunks = Math.max(1, Math.ceil(lastPayloadBytes / 3600));
+  let storageWarn = '';
+  if (kbNum >= 64) {
+    storageWarn = `<div class="warn-banner warn-high">⚠️ Сохранение стало крупным (${kb} КБ, ~${estChunks} чанк.). Скачай резервный файл <b>.json</b> — в Telegram CloudStorage возможны задержки синхронизации.</div>`;
+  } else if (kbNum >= 24) {
+    storageWarn = `<div class="warn-banner warn-med">ℹ️ Размер сохранения вырос (${kb} КБ, ~${estChunks} чанк.). Рекомендуем периодически скачивать бэкап <b>.json</b>.</div>`;
+  }
   openModal(`
     <div class="modal-head"><h3>⚙️ Настройки</h3><button class="close-btn" onclick="closeModal()">×</button></div>
     <label>Имя героя</label>
     <input id="setName" value="${esc(state.name)}">
     <div class="row">
       <div><label>Цель белка (г)</label><input id="setPG" type="number" value="${state.proteinGoal}"></div>
-      <div><label>Цель воды (мл)</label><input id="setWG" type="number" step="100" value="${state.waterGoal}"></div>
+      <div><label>Целевой вес (кг)</label><input id="setTW" type="number" step="0.1" value="${state.targetWeight}"></div>
     </div>
-    <label>Целевой вес (кг)</label>
-    <input id="setTW" type="number" step="0.1" value="${state.targetWeight}">
 
     <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
       <div class="switch-row">
@@ -2548,17 +4245,21 @@ function openSettings() {
     <button class="btn btn-full" style="margin-top:12px;" onclick="saveProfile()">Сохранить профиль</button>
 
     <div style="margin-top:15px;padding-top:12px;border-top:1px solid var(--border);">
+      ${storageWarn}
       <div class="muted" style="margin-bottom:8px;">
         Хранилище: <b style="color:var(--text)">${hasCloud ? 'Telegram CloudStorage' : 'Локальный браузер'}</b><br>
-        Размер: <b>${kb} КБ</b>${hasCloud ? ` (${lastChunksCount} чанк.)` : ''}${lastSyncTime ? ` · Синхр: ${lastSyncTime}` : ''}
+        Размер: <b>${kb} КБ</b>${hasCloud ? ` (${lastChunksCount || estChunks} чанк.)` : ''}${lastSyncTime ? ` · Синхр: ${lastSyncTime}` : ''}
       </div>
       <div class="row">
-        <button class="btn btn-secondary btn-sm" onclick="saveState(true);showToast('Синхронизация запущена')">☁️ Сохранить</button>
-        <button class="btn btn-secondary btn-sm" onclick="copyJson()">📋 Копировать JSON</button>
+        <button class="btn btn-secondary btn-xs" onclick="saveState(true);showToast('Синхронизация запущена')">☁️ Сохранить</button>
+        <button class="btn btn-secondary btn-xs" onclick="downloadJson()">💾 Файл .json</button>
+        <button class="btn btn-secondary btn-xs" onclick="copyJson()">📋 Копировать</button>
       </div>
-      <label style="margin-top:10px;">Импорт резервной копии (вставь JSON)</label>
-      <textarea id="impJson" rows="3" placeholder='{"v":3,...}'></textarea>
-      <button class="btn btn-secondary btn-full btn-sm" style="margin-top:6px;" onclick="importJson()">📥 Загрузить из JSON</button>
+      <input type="file" id="impFile" accept=".json,application/json" style="display:none" onchange="importJsonFile(this)">
+      <button class="btn btn-secondary btn-full btn-sm" style="margin-top:7px;" onclick="document.getElementById('impFile').click()">📂 Загрузить файл .json</button>
+      <label style="margin-top:10px;">Или вставь JSON вручную</label>
+      <textarea id="impJson" rows="3" placeholder='{"v":5,...}'></textarea>
+      <button class="btn btn-secondary btn-full btn-sm" style="margin-top:6px;" onclick="importJson()">📥 Импорт из текста</button>
     </div>
 
     <div style="margin-top:15px;padding-top:12px;border-top:1px solid var(--border);">
@@ -2570,10 +4271,8 @@ function openSettings() {
 function saveProfile() {
   state.name = document.getElementById('setName').value.trim() || 'Ринат';
   const pg = parseInt(document.getElementById('setPG').value);
-  const wg = parseInt(document.getElementById('setWG').value);
   const tw = parseFloat(document.getElementById('setTW').value);
   if (pg >= 40 && pg <= 400) state.proteinGoal = pg;
-  if (wg >= 500 && wg <= 8000) state.waterGoal = wg;
   if (tw >= 40 && tw <= 200) state.targetWeight = tw;
   state.autoShift = document.getElementById('setAutoShift').checked;
   const anc = document.getElementById('setAnchor').value;
@@ -2583,6 +4282,40 @@ function saveProfile() {
   saveState(true); renderAll(); closeModal();
 }
 
+function downloadJson() {
+  try {
+    const txt = JSON.stringify(state, null, 2);
+    const blob = new Blob([txt], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `witcher-tracker-backup-${todayStr()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    haptic('success'); showToast('💾 Бэкап .json скачан');
+  } catch (e) {
+    copyJson();
+  }
+}
+function importJsonFile(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(String(reader.result || '').trim());
+      if (!data || typeof data.xpTotal !== 'number') throw new Error('bad');
+      state = migrateState(data);
+      saveState(true); renderAll(); closeModal();
+      haptic('success'); showToast('📂 Прогресс восстановлен из файла!');
+    } catch (e) {
+      haptic('error'); showToast('Ошибка: неверный файл JSON');
+    }
+  };
+  reader.readAsText(file);
+}
 function copyJson() {
   const txt = JSON.stringify(state);
   if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('JSON скопирован'));
@@ -2613,7 +4346,7 @@ function confirmReset() {
 }
 
 // Keep Thunder buff countdown fresh every minute
-setInterval(() => { if (isThunderActive()) renderHeader(); }, 30000);
+setInterval(() => { if (isThunderActive() || isBlizzardActive()) renderHeader(); }, 30000);
 
 // Start
 loadState();
