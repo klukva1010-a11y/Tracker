@@ -1,0 +1,110 @@
+name: Witcher Tracker Telegram Reminders
+
+on:
+  schedule:
+    # Время указано в UTC (для UTC+7: 02:00=09:00, 07:30=14:30, 13:00=20:00)
+    - cron: '0 2 * * *'
+    - cron: '30 7 * * *'
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: 'Какое уведомление отправить для теста'
+        required: true
+        default: 'evening'
+        type: choice
+        options:
+          - morning
+          - day
+          - evening
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Telegram reminder
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          APP_URL: ${{ secrets.APP_URL }}
+          MANUAL_KIND: ${{ github.event.inputs.kind }}
+          EVENT_CRON: ${{ github.event.schedule }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request
+          from datetime import datetime, timezone, timedelta, date
+
+          TZ_OFFSET = 7  # UTC+7 (поменяй, если другой часовой пояс)
+          SHIFT_ANCHOR = date(2026, 10, 29)  # Дата первой рабочей смены 2/2
+
+          now = datetime.now(timezone(timedelta(hours=TZ_OFFSET)))
+          today = now.date()
+          is_shift = ((today - SHIFT_ANCHOR).days % 4) in (0, 1)
+          is_sunday = (today.weekday() == 6)
+
+          kind = os.environ.get("MANUAL_KIND", "").strip()
+          if not kind:
+              cron = os.environ.get("EVENT_CRON", "")
+              if cron == "0 2 * * *":
+                  kind = "morning"
+              elif cron == "30 7 * * *":
+                  kind = "day"
+              else:
+                  kind = "evening"
+
+          if kind == "morning":
+              if is_shift:
+                  text = (
+                      "⚔️ <b>Утро на Тракте · Смена 2/2 (10:00–22:00)</b>\n\n"
+                      "Фильтр заказов уже переключён на смену.\n"
+                      "• Белок: цель 180 г\n"
+                      "• Вода и пара коротких подходов отжиманий\n"
+                      "• Не забудь вытянуть <b>Контракт дня</b> 🎲"
+                  )
+              else:
+                  text = (
+                      "🐺 <b>Утро на Тракте · Выходной</b>\n\n"
+                      "Отличный день под силовую в зале и захват клеток на карте.\n"
+                      "• Белок: цель 180 г\n"
+                      "• Если идёшь на тренировку — выпей «Гром» (×2 XP) ⚡\n"
+                      "• Вытяни <b>Контракт дня</b> 🎲"
+                  )
+          elif kind == "day":
+              text = (
+                  "🧪 <b>Дневной чек · Половина дня позади</b>\n\n"
+                  "Зафиксируй белок и воду, чтобы вечером не догонять впопыхах.\n"
+                  "Есть 2 минуты — закрой одну клетку отжиманий 💪"
+              )
+          else:
+              extra = "\n\n📊 <b>Сегодня воскресенье!</b> Открой в шапке кнопку 📊 и посмотри итоги недели." if is_sunday else ""
+              text = (
+                  "🔥 <b>Вечер на Тракте · Не дай стрику сгореть</b>\n\n"
+                  "Отметь выполненные заказы, добей остаток белка до 180 г и закрой клетки на карте.\n"
+                  "Если сегодня жёсткий завал — проверь, есть ли в сумке «Ласточка» 🧪" + extra
+              )
+
+          token = os.environ["BOT_TOKEN"].strip()
+          chat_id = os.environ["CHAT_ID"].strip()
+          app_url = os.environ.get("APP_URL", "").strip()
+
+          payload = {
+              "chat_id": chat_id,
+              "text": text,
+              "parse_mode": "HTML"
+          }
+          if app_url.startswith("https://"):
+              payload["reply_markup"] = {
+                  "inline_keyboard": [[
+                      {"text": "🐺 Открыть Ведьмачий Тракт", "web_app": {"url": app_url}}
+                  ]]
+              }
+
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print("Sent OK:", resp.status, resp.read().decode("utf-8"))
+          EOF
