@@ -284,4 +284,86 @@ jobs:
               "😤 <b>Ламберт:</b> «Опять трекер пищит? Ну давай, удиви меня, герой ебучий, закрой хоть пару клеток.»",
               "👴 <b>Весемир:</b> «Спину не горби, локти не разводи, еблом не щёлкай. Работай чисто.»",
               "🐴 <b>Плотва:</b> «*молча смотрит с крыши, осуждая твои отмазки*»",
-              "🎸 <b>Лютик:</b> «Если ты сейчас сольёшься, мне придётся сочинять балладу про диванного ведьмака. Не позо
+              "🎸 <b>Лютик:</b> «Если ты сейчас сольёшься, мне придётся сочинять балладу про диванного ведьмака. Не позорь меня, блядь!»",
+              "⚔️ <b>Эскель:</b> «Тихо, без понтов, просто сделай свою работу. Увидимся в Каэр Морхене.»",
+          ]
+
+          BUTTON_TEXTS = [
+              "🐺 Открыть Ведьмачий Тракт",
+              "⚔️ Зайти и разъебать",
+              "🔥 Открыть доску заказов",
+              "💀 На Тракт, блядь",
+              "🗡️ Вытащить меч",
+              "🪙 Забрать свои кроны",
+              "💪 Отметить прогресс",
+              "🏰 К активной цели",
+          ]
+
+          # ==================== СБОРКА СООБЩЕНИЯ ====================
+          if kind == "morning" and is_shift:
+              mode_key = "morning_shift"
+              bullets = [
+                  random.choice(PROTEIN_MORNING),
+                  random.choice(ACTION_SHIFT),
+                  random.choice(EXTRA_MORNING),
+              ]
+          elif kind == "morning":
+              mode_key = "morning_off"
+              bullets = [
+                  random.choice(PROTEIN_MORNING),
+                  random.choice(ACTION_OFF),
+                  random.choice(EXTRA_MORNING),
+              ]
+          elif kind == "day":
+              mode_key = "day"
+              bullets = [
+                  random.choice(PROTEIN_DAY),
+                  random.choice(ACTION_DAY),
+              ]
+          else:
+              mode_key = "evening"
+              bullets = [
+                  random.choice(PROTEIN_EVENING),
+                  random.choice(ACTION_EVENING),
+              ]
+
+          header = random.choice(HEADERS[mode_key])
+          opener = random.choice(OPENERS[mode_key])
+          footer = random.choice(RARE_CAMEOS) if random.random() < 0.22 else f"<i>{random.choice(CLOSERS)}</i>"
+
+          parts = [
+              f"<b>{header}</b>",
+              opener,
+              "\n".join(bullets),
+          ]
+          if kind == "evening" and is_sunday:
+              parts.append(random.choice(SUNDAY_EXTRAS))
+          parts.append(footer)
+
+          text = "\n\n".join(parts)
+
+          token = os.environ["BOT_TOKEN"].strip()
+          chat_id = os.environ["CHAT_ID"].strip()
+          app_url = os.environ.get("APP_URL", "").strip()
+
+          payload = {
+              "chat_id": chat_id,
+              "text": text,
+              "parse_mode": "HTML"
+          }
+          if app_url.startswith("https://"):
+              payload["reply_markup"] = {
+                  "inline_keyboard": [[
+                      {"text": random.choice(BUTTON_TEXTS), "web_app": {"url": app_url}}
+                  ]]
+              }
+
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST"
+          )
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              print("Sent OK:", resp.status, resp.read().decode("utf-8"))
+          EOF
